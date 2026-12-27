@@ -31,3 +31,5 @@
 [四个人换到普通投影，还剩几个？](https://vanilla99.github.io/cut/frame/?lang=zh&sample=credits) 用第 18.5 秒的合影测试 3∶1 原片的两种缩放方式。两侧各裁 660 像素，或上下各加 220 像素黑边。[English example](https://vanilla99.github.io/cut/frame/?lang=en&sample=credits)
 
 [Check theatrical subtitle placement](https://vanilla99.github.io/cut/frame/cinema/?lang=en) · [电影节放映字幕预演](https://vanilla99.github.io/cut/frame/cinema/?lang=zh)。在本地参考帧内标出黑边和字幕框，比较原位置与建议位置。[示例计算及适用范围](frame/cinema/README.md)
+
+[全部作品与工具的站点地图](https://vanilla99.github.io/cut/sitemap.xml)

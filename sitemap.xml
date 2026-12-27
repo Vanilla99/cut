@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://vanilla99.github.io/cut/show/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/show/cover.jpg</video:thumbnail_loc>
+      <video:title>24 秒短片选集 · Six cuts</video:title>
+      <video:description>六段独立习作，依次展示产品特写、房产重构图、衣柜结构、骨架动画、软件操作和大屏颁奖。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/show/desk.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-27T21:58:40+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/homes/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/homes/sun.webp</video:thumbnail_loc>
+      <video:title>Oak and glass</video:title>
+      <video:description>A vertical edit of a double-height entrance hall, composed for the light in the hall.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/homes/sun.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-27T16:12:13+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/homes/sea.webp</video:thumbnail_loc>
+      <video:title>In the shade</video:title>
+      <video:description>A vertical property film following the view through sliding glass to the terrace.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/homes/sea.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T16:12:13+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/reels/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/reels/honey.webp</video:thumbnail_loc>
+      <video:title>Honey for brunch</video:title>
+      <video:description>A short concept spot about the last drop of honey hanging from a dipper.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/reels/honey.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-12-27T17:09:58+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/reels/matcha.webp</video:thumbnail_loc>
+      <video:title>The 3 pm forecast</video:title>
+      <video:description>Two matcha pours cut together with animated weather graphics.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/reels/matcha.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-12-27T17:09:58+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/reels/cup.webp</video:thumbnail_loc>
+      <video:title>The cup swap</video:title>
+      <video:description>A pottery workshop concept spot, cut as a split-screen invitation using two crops of the same moment.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/reels/cup.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-27T17:09:58+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/drawer/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/drawer/vertical.jpg</video:thumbnail_loc>
+      <video:title>开口比抽屉宽 4 厘米，怎么还会卡？</video:title>
+      <video:description>用三维模型比较两种抽屉位置，演示如何在双扇移门的开口里对齐抽面。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/drawer/drawer.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-12-27T21:26:49+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/wide/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/wide/curtain.jpg</video:thumbnail_loc>
+      <video:title>字幕之后 · 3∶1 宽屏颁奖片</video:title>
+      <video:description>原创片头、同名双人奖、四人同台与谢幕，在三倍宽的画面里排版。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/wide/credits.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-27T21:26:49+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/wide/tv.jpg</video:thumbnail_loc>
+      <video:title>字幕之后 · 16∶9 投影版</video:title>
+      <video:description>同一组奖项改为标准投影画幅。缩小四人同台的间距，保留姓名、照片与奖项。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/wide/tv.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-27T21:26:49+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/demos/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/demos/frame.jpg</video:thumbnail_loc>
+      <video:title>Frame Check · Preflight a stage video</video:title>
+      <video:description>A screen recording showing how Fit and Fill change a 16:9 frame on a wide LED wall.</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/demos/frame.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-27T20:14:59+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/demos/names.jpg</video:thumbnail_loc>
+      <video:title>上场 · 同名的两位获奖者怎么配照片？</video:title>
+      <video:description>演示怎样把名单和照片配对，区分两位同名获奖者，再导出颁奖视频。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/demos/names.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-12-27T20:14:59+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/park.webp</video:thumbnail_loc>
+      <video:title>内罗毕只空半天，能看野象群吗？</video:title>
+      <video:description>用公路里程比较救护中心和草原游猎，给肯尼亚短途旅行留出交通时间。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/safari.mp4</video:content_loc>
+      <video:duration>47</video:duration>
+      <video:publication_date>2026-12-27T15:23:56+08:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vanilla99.github.io/cut/wardrobe.webp</video:thumbnail_loc>
+      <video:title>床边留了 60 厘米，开门还剩多少？</video:title>
+      <video:description>在同一间卧室演示平开柜门的转动范围和床边通道。</video:description>
+      <video:content_loc>https://vanilla99.github.io/cut/door.mp4</video:content_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-12-27T15:23:56+08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/awards/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/screen/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/frame/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/frame/cinema/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://vanilla99.github.io/cut/try.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+</urlset>
