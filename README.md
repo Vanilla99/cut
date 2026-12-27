@@ -17,3 +17,5 @@
 [上场 · 颁奖视频制作](https://vanilla99.github.io/cut/awards/)把 Excel 名单和照片在电脑浏览器里合成横屏视频。可从[20 人彩排包](https://vanilla99.github.io/cut/awards/practice.zip)开始。两位同名获奖者用不同照片名区分。内置及练习用肖像由 ImageGen 生成，人物均为虚构。示例配乐由 Sound 生成。页面的「素材与许可」列出程序所用的开源组件、版本与许可。
 
 [大屏测试图](https://vanilla99.github.io/cut/screen/)按场地方给的像素制作 PNG，在桌面和手机上预估 16∶9 影片的黑边或裁切量。可下载到本机离线使用。
+
+[Frame Check](https://vanilla99.github.io/cut/frame/?lang=en) shows what happens to a poster or video frame on a different screen. Load a local image or clip, enter the active wall resolution and save a PNG comparing Fit and Fill. Media stays in the browser. The example is an imaginary event illustrated with ImageGen. [中文界面](https://vanilla99.github.io/cut/frame/?lang=zh)
