@@ -94,12 +94,12 @@ input[type=number]{padding:2px 0;font-size:17px;width:65px}input[type=range]{hei
 <text x="27" y="222" font-size="24">衣柜</text>
 </g>
 <g stroke="#24473c" stroke-width="2" fill="none"><path id="full"/><path id="leafGuide" stroke="#a84620" stroke-dasharray="7 6"/></g>
-<text id="fullText" x="305" y="43" font-size="24" text-anchor="middle">60 厘米</text>
+<text id="fullText" style="paint-order:stroke;stroke:#f5f1e7;stroke-width:6px" x="305" y="43" font-size="24" text-anchor="middle">60 厘米</text>
 <path id="sweep" fill="#c05e2a" fill-opacity=".12"/><path id="door" stroke="#b7481e" fill="none" stroke-width="12" stroke-linecap="round"/>
 <circle id="pivot" r="9" cy="366" fill="#fff5db" stroke="#16382e" stroke-width="4"/>
 <circle id="end" r="6" fill="#b7481e"/>
 <path id="guide" fill="none" stroke="#a93e1b" stroke-width="3"/>
-<text id="free" y="446" text-anchor="middle" font-size="25" style="fill:#9d3515"></text>
+<text id="free" y="446" text-anchor="middle" font-size="25" style="fill:#9d3515;paint-order:stroke;stroke:#f5f1e7;stroke-width:7px;stroke-linejoin:round"></text>
 </svg>
 <figcaption><span>俯视图 · 圆点为铰链</span><span id="caption">柜门 50 厘米 · 开到 90°</span></figcaption>
 </figure>
@@ -108,7 +108,7 @@ input[type=number]{padding:2px 0;font-size:17px;width:65px}input[type=range]{hei
 <input id="distanceBar" type="range" min="10" max="180" value="60" aria-label="调整床架距离">
 <div class="row"><label for="width">单扇柜门宽</label><div><input id="width" type="number" min="20" max="90" step="1" inputmode="numeric" value="50"> 厘米</div></div>
 <input id="widthBar" type="range" min="20" max="90" value="50" aria-label="调整门宽">
-<div class="row"><label for="angle">试开角度</label><strong id="degrees">90°</strong></div>
+<div class="row"><label for="angle">想开到的角度</label><strong id="degrees">90°</strong></div>
 <input id="angle" type="range" min="0" max="90" value="90">
 <div class="actions"><button class="primary" id="play" type="button">开一次门</button><button type="button" class="link" id="reset">还原示例</button><button type="button" class="link" id="copy">复制这组尺寸</button></div>
 <p id="notice" role="status"></p>
@@ -158,7 +158,7 @@ function update(a=Number($('angle').value)){
   set('pivot','cx',cx);set('end','cx',x);set('end','cy',y);
   set('door','d','M'+cx+' '+cy+' L'+x+' '+y);
   set('guide','d','M'+bx+' 389v23m0 -12H'+x+'m0 -11v23');
-  set('free','x',Math.max(135,(bx+x)/2));$('free').textContent=contact?'碰到床架':'余 '+display(free)+' 厘米';
+  set('free','x',Math.max(bx+84,(bx+x)/2));$('free').textContent=contact?'碰到床架':'余 '+display(free)+' 厘米';
   $('answer').textContent=contact?'开到约 '+round(open)+'° 就碰到床架':'门边还剩 '+display(free)+' 厘米';
   $('advice').textContent=d<w?'开到 90° 还差 '+(w-d)+' 厘米，碰到床架时门会停下。':d===w?'开到直角时，门边和床架刚好相碰。':(open>=89.99?'开到直角了。试试看，站在侧面能拿到衣服吗？':'如果开到 90°，门边还剩 '+(d-w)+' 厘米。');
   $('degrees').textContent=Math.round(a)+'°';$('caption').textContent='门宽 '+w+' 厘米 · 实际开到 '+round(open)+'°';
