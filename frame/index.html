@@ -139,6 +139,9 @@ footer span:first-child{font-weight:580;color:#182124}
 }
 @media(max-width:359px){.switch button{padding:8px;min-width:58px}.brand{font-size:17px}#offline svg{display:none}.readout{display:block}.readout p{border:none;padding:6px 0 0}.metric{flex-direction:row;align-items:baseline;gap:8px}}
 @media(prefers-reduced-motion:no-preference){.action,button{transition:background .14s,color .14s}}
+
+.below{flex-wrap:wrap}.below #cinema{margin-left:auto}
+@media(max-width:680px){.below details{flex-basis:100%}.below #cinema{margin-left:0}.below a{max-width:48%}}
 </style>
 </head>
 <body>
@@ -204,6 +207,7 @@ footer span:first-child{font-weight:580;color:#182124}
  <p data-cn="本工具只模拟方形像素下的一块矩形屏。视频按浏览器解码显示，可拖动进度条选一帧。对比图由选中的画面生成，不能代替整片检查和现场试播。发给他人前请确认内容可以分享。">This models a single rectangular wall with square pixels. For a video, choose one frame with the slider. The sheet shows that frame only. Check the rest of the film and test playback at the venue. Share only frames you have permission to send.</p>
  <p data-cn="本页不会上传你的文件。对比图不包含本地文件名。《夜泳》和《字幕之后》均为虚构示例，海报插画与肖像由 ImageGen 生成。工具由 Vanilla99 制作，Codex 辅助开发。">No media is uploaded. Local file names stay off the comparison sheet. Night Swim and Behind the Credits are fictional examples. ImageGen made the illustration and portraits. Built by Vanilla99 with help from Codex.</p>
 </details>
+ <a id="cinema" href="https://vanilla99.github.io/cut/frame/cinema/" data-cn="测字幕离黑边多远 ↗">Check subtitle placement ↗</a>
  <a id="tool" href="https://vanilla99.github.io/cut/screen/" data-cn="生成实机测试图 ↗">Make a test pattern (中文) ↗</a>
 </div>
 </main>
@@ -257,6 +261,7 @@ function localize(){
   for(const [n,en,cn] of words)n.textContent=tr(en,cn)
   for(const [n,en,cn] of alts)n.setAttribute('aria-label',tr(en,cn))
   document.documentElement.lang=lang
+  $('cinema').href='https://vanilla99.github.io/cut/frame/cinema/?lang='+tr('en','zh')
   $('tutorial').href='https://vanilla99.github.io/cut/demos/?lang='+tr('en','zh')
   $('lang').lang=tr('zh-Hans','en')
   document.title=tr('Frame Check · Preview video on an LED wall','Frame Check · 大屏裁切预演')
@@ -413,37 +418,6 @@ function sheet(w,h,key){
  },'image/png')
 }
 
-function commit(next){
-  if(src?.url){
-    if(src.video){src.media.onseeked=src.media.onerror=null;src.media.removeAttribute('src');src.media.load()}
-    URL.revokeObjectURL(src.url)
-  }
-  src=next
-  waiting=false
-  $('openFile').disabled=false
-  if(src.video){
-   const vid=src.media
-   $('time').max=Math.max(0,vid.duration-.01)
-   $('time').value=vid.currentTime
-   $('end').textContent=stamp(vid.duration)
-   vid.onseeked=()=>{if(vid===src.media)redraw()}
-   vid.onerror=()=>{if(vid===src.media){clearExport();notice(tr('Could not seek to this frame. Choose a different video or a still image.','无法读取指定时间的画面，请换视频或截取静帧。'))}}
-  }
-  redraw()
-}
-$('reset').onclick=()=>{
- job++;notice('')
- if(src===example)demo(true)
- else if(src===group)demo(false)
- else commit(example)
-}
-function demo(credits){
- // Only the two built-in examples change the demonstration screen. No external file is loaded.
- $('w').value=credits?1920:3240
- $('h').value=1080
- fill=credits
- commit(credits?group:example)
-}
 $('time').oninput=()=>{
  if(!src?.video)return
  clearExport()
@@ -505,6 +479,38 @@ document.addEventListener('dragover',e=>{if(!e.dataTransfer?.types.includes('Fil
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true})
 document.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;select(e.dataTransfer.files[0])})
 $('offline').href=URL.createObjectURL(new Blob([base],{type:'text/html;charset=utf-8'}))
+
+function commit(next){
+  if(src?.url){
+    if(src.video){src.media.onseeked=src.media.onerror=null;src.media.removeAttribute('src');src.media.load()}
+    URL.revokeObjectURL(src.url)
+  }
+  src=next
+  waiting=false
+  $('openFile').disabled=false
+  if(src.video){
+   const vid=src.media
+   $('time').max=Math.max(0,vid.duration-.01)
+   $('time').value=vid.currentTime
+   $('end').textContent=stamp(vid.duration)
+   vid.onseeked=()=>{if(vid===src.media)redraw()}
+   vid.onerror=()=>{if(vid===src.media){clearExport();notice(tr('Could not seek to this frame. Choose a different video or a still image.','无法读取指定时间的画面，请换视频或截取静帧。'))}}
+  }
+  redraw()
+}
+$('reset').onclick=()=>{
+ job++;notice('')
+ if(src===example)demo(true)
+ else if(src===group)demo(false)
+ else commit(example)
+}
+function demo(credits){
+ // Only the two built-in examples change the demonstration screen. No external file is loaded.
+ $('w').value=credits?1920:3240
+ $('h').value=1080
+ fill=credits
+ commit(credits?group:example)
+}
 localize()
 async function boot(){
  const image=new Image()
