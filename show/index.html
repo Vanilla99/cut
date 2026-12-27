@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101715">
+<meta name="color-scheme" content="dark">
+<title>24 秒短片选集 · 剪辑、动效与三维 | Vanilla99</title>
+<meta name="description" content="六段独立短片，可逐段观看。看竖屏产品广告、4K 房产原片重构图、三维家具、骨架动画、软件演示和 3∶1 颁奖片。">
+<link rel="canonical" href="https://vanilla99.github.io/cut/show/">
+<link rel="alternate" hreflang="en" href="https://vanilla99.github.io/cut/show/?lang=en">
+<link rel="alternate" hreflang="zh-CN" href="https://vanilla99.github.io/cut/show/?lang=zh">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vanilla99 · Six Cuts / 24 秒短片选集">
+<meta property="og:description" content="A 24-second reel with six original project breakdowns, from camera footage to a 3:1 awards show.">
+<meta property="og:image" content="https://vanilla99.github.io/cut/show/cover.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="810">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="limit top">
+ <a class="maker" href="./"><img src="mark.svg" alt="" width="31" height="31">Vanilla99</a>
+ <div class="toplinks">
+  <a href="#sources" data-en="Credits">素材来源</a>
+  <button type="button" id="share" data-en="Copy link">复制链接</button>
+  <button type="button" id="langs" data-en="中文">English</button>
+  <a class="cta" href="#brief"><span data-en="Project questions">项目咨询</span><span aria-hidden="true">↗</span></a>
+ </div>
+</header>
+<main class="limit">
+ <section class="hero">
+  <div class="eyebrow"><span data-en="EDITING, MOTION &amp; 3D">剪辑、动效与三维</span><span class="rule"></span><span>24 FPS &nbsp; / &nbsp; 576 F</span></div>
+  <div class="intro"><h1 data-en="Six cuts">六段短片</h1><span aria-hidden="true" class="sep">/</span><em data-en="24 seconds">24 秒</em><span class="status" data-en="Independent projects · AI assisted">独立样片 · AI 辅助制作</span></div>
+ </section>
+ <div class="desk">
+  <div class="left">
+   <div class="viewer">
+    <video id="film" preload="none" playsinline poster="cover.jpg" aria-label="24 秒作品选集" controls>
+     <source src="compact.mp4" media="(max-width: 700px)" type="video/mp4">
+     <source src="desk.mp4" type="video/mp4">
+    </video>
+    <button class="start" id="play" type="button"><span class="arrow"></span><span data-en="Play reel" id="playlabel">播放整片</span><small>00:24</small></button>
+   </div>
+   <div class="scrub">
+    <button type="button" class="seeall" id="all"><span class="arrow"></span><span data-en="Full reel">整片</span></button>
+    <time id="counter">00:00</time>
+    <div class="track"><div id="progress"></div><span style="left:16.6667%"></span><span style="left:33.333%"></span><span style="left:47.9167%"></span><span style="left:58.3333%"></span><span style="left:75%"></span><span style="left:91.6667%"></span></div>
+    <time>00:24</time>
+    <span id="soundMode" data-en="No dialogue">无对白</span>
+   </div>
+   <p role="status" id="notice"></p>
+  </div>
+  <div class="right">
+   <div class="itemhead"><h2 data-en="Play one cut">单独看一段</h2><span data-en="Full project ↗">完整作品 ↗</span></div>
+   <ol id="cuts">
+    <li><button type="button" data-id="hands"><time>00:00</time><span data-en="Product shorts">产品竖片</span></button><a href="../reels/" data-en="Watch all three">看三条片</a></li>
+    <li><button type="button" data-id="homes"><time>00:04</time><span data-en="Real estate">房产实拍</span></button><a href="../homes/" data-en="See the cuts">比较原片</a></li>
+    <li><button type="button" data-id="cabinet"><time>00:08</time><span data-en="Furniture in 3D">家居三维</span></button><a href="../drawer/" data-en="Try the drawer">试推抽屉</a></li>
+    <li><button type="button" data-id="lantern"><time>00:11.5</time><span data-en="Rig animation">骨架动画</span></button><a href="https://vanilla99.github.io/lantern-cast/?lang=zh" data-en="Rotate in 3D">转动模型</a></li>
+    <li><button type="button" data-id="frame"><time>00:14</time><span data-en="Software demo">软件演示</span></button><a href="../demos/?lang=zh" data-en="Walkthrough">看片试用</a></li>
+    <li><button type="button" data-id="led"><time>00:18</time><span data-en="Event film">颁奖开场</span></button><a href="../wide/" data-en="See both">两种画幅</a></li>
+   </ol>
+  </div>
+ </div>
+ <noscript><p>播放器和完整作品链接可直接使用。开启 JavaScript 后，可逐段播放。</p></noscript>
+ <section class="detail" id="detail" aria-labelledby="story">
+  <div class="detailtop"><span id="index">01 / 06</span><span data-en="On the timeline">镜头拆解</span></div>
+  <div class="detailbody"><h2 id="story">三个动作，一起落拍</h2><p id="desc">从拉起蜂蜜、打抹茶和陶杯勾线各取一段。三个竖画面并排，第二组动作依次接上节拍。</p></div>
+  <div class="detailfoot"><a href="../reels/" id="example">看三条完整短片 ↗</a><button id="moment" type="button" data-en="Copy cut link">复制本段链接</button></div>
+ </section>
+ <section id="brief" class="section">
+  <div><span class="sub">VANILLA99 &nbsp; / &nbsp; 01—06</span><h2 data-en="Have a similar brief?">想做类似的片子？</h2><p data-en="Start with a format, a runtime and the moment the audience needs to understand. No source files needed.">先说用在哪块屏幕、想做多长、观众最需要看清哪一步。暂时不用发素材。</p></div>
+  <div class="mini">
+   <label for="kind" data-en="Closest example">最接近的示例</label><select id="kind"></select>
+   <label for="draft" data-en="Editable message · stays on your device">可修改的询问文字，内容留在本机</label>
+   <textarea rows="4" id="draft" spellcheck="false"></textarea>
+   <div class="sendrow"><button type="button" id="copy" data-en="Copy text">复制文字</button><a id="method" href="https://www.bilibili.com/video/BV1Ea25z6Esn/" rel="noreferrer" target="_blank">B 站作品页 ↗</a></div>
+   <p id="help">在 B 站点作者头像，选「发消息」。这里只帮你起草，复制不会发送。价格和交期需双方确认。</p>
+   <div role="status" id="copied"></div>
+  </div>
+ </section>
+ <details id="sources"><summary><span data-en="Credits &amp; source material">制作与素材来源</span><b aria-hidden="true">+</b></summary>
+ <p data-en="Vanilla99 made these independent studies with AI assistance. There is no client affiliation. Editing, grading and animation use Blender, FFmpeg, Python and Canvas. The soundtrack and selected effects were made with Sound. ImageGen created the fictional volunteers and the Night Swim poster.">Vanilla99 独立样片，含 AI 辅助，未受品牌或活动主办方委托。剪辑、调色与动画用 Blender、FFmpeg、Python 和 Canvas 制作。配乐及部分拟音来自 Sound。虚构志愿者和《夜泳》示例海报用 ImageGen 制作。</p>
+ <p data-en="Stock footage used under the Pexels license. Open each photographer’s clips below.">实拍镜头依据 Pexels 许可使用，以下为原作者及对应素材。</p>
+ <ul id="links"></ul>
+ <p><a href="https://www.pexels.com/license/" rel="noreferrer" data-en="Pexels license ↗">查看 Pexels 许可 ↗</a></p>
+ </details>
+ <footer><span>© Vanilla99</span><a href="../" data-en="Travel &amp; interiors ↗">旅行与家居 ↗</a><a href="https://github.com/Vanilla99/cut" data-en="Project files ↗">项目代码 ↗</a><a href="#top" data-en="Top ↑">回到顶部 ↑</a></footer>
+</main>
+<script src="reel.js"></script>
+</body>
+</html>

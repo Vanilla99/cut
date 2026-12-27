@@ -1,5 +1,7 @@
 # 短片作品集
 
+[看 24 秒六段剪辑](https://vanilla99.github.io/cut/show/?lang=zh) · [Six cuts, 24 seconds](https://vanilla99.github.io/cut/show/?lang=en) · [房产原片与竖屏画面对照](https://vanilla99.github.io/cut/show/?lang=zh&cut=homes)
+
 [从肯尼亚旅行片开始看](https://vanilla99.github.io/cut/)　·　[从卧室开门实验开始看](https://vanilla99.github.io/cut/home.html)
 
 点击各片时间点查看片段。作品下方附资料来源、授权和 AI 辅助环节。
