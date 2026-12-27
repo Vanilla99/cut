@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two homes in natural light · Vanilla99</title>
+<meta name="description" content="Two real estate edits from licensed footage. See how a wide move becomes a 9:16 property walkthrough.">
+<meta property="og:title" content="Two homes in natural light · 9:16 property films">
+<meta property="og:image" content="https://vanilla99.github.io/cut/homes/sea.webp">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<header class="frame"><div class="name"><svg viewBox="0 0 46 37" width="37" height="30" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 31V16L22 4l20 12v15H3zm8 0V18l11-7 11 7v13M21 31V21l12-3M11 18V9H3v7"/></svg>Vanilla99</div><a href="#craft">How I cut these <span>↓</span></a></header>
+<main class="frame">
+<div class="above">
+<div class="lead"><div class="eyebrow">Property films <i></i> 9:16</div><h1>Two homes<br>in natural <em>light.</em></h1><p>Follow a strip of sun through a living room. Then step from a stone terrace into a quieter space.</p>
+<div class="links"><a href="#first">01 &nbsp; Oak &amp; glass</a><a href="#second">02 &nbsp; In the shade</a></div>
+<small>Independent edits using licensed footage. Neither home is listed for sale here.</small></div>
+<article id="first"><div class="film">
+<video aria-label="Oak and glass" controls playsinline preload="metadata" src="sun.mp4" poster="sun.webp"></video>
+<button aria-label="Play Oak and glass with sound"><span>▶</span></button></div>
+<div class="caption"><h2>Oak &amp; glass</h2><time>0:31</time></div><p class="sub">Light through a double-height hall</p></article>
+<article id="second"><div class="film">
+<video aria-label="In the shade" controls playsinline preload="metadata" src="sea.mp4" poster="sea.webp"></video>
+<button aria-label="Play In the shade with sound"><span>▶</span></button></div>
+<div class="caption"><h2>In the shade</h2><time>0:30</time></div><p class="sub">A terrace framed by sliding glass</p></article>
+</div>
+<section id="craft">
+<div class="eyebrow">The edit <i></i> Behind the frame</div>
+<div class="story"><h2>What stays<br>in the frame?</h2><p>The white outline follows the part of the wide shot that I kept. On the right you can see the graded vertical cut.</p></div>
+<div role="group" aria-label="Compare shots" class="chapters">
+<button data-demo="lights" aria-pressed="true">Pendant</button>
+<button data-demo="counter" aria-pressed="false">Kitchen</button>
+<button data-demo="patio" aria-pressed="false">Terrace</button></div>
+<video id="demo" playsinline controls muted loop preload="none" poster="lights.webp" src="lights.mp4" aria-label="Framing and color comparison"></video>
+<p id="explain" aria-live="polite">As the camera passes the pendant, the crop drifts left to hold the glass in view. I kept the room warm and softened the orange cast.</p>
+</section>
+<section class="credits">
+<div><h3>Edit &amp; sound</h3><p>Shot selection, animated reframing, color matching, pacing and mix by Vanilla99. Edited with FFmpeg and Python, with Codex assistance. Original music and sound effects generated with Sound.</p><p>Both masters are 1080 × 1920. The online previews are 720 × 1280 at the original frame rates.</p></div>
+<div><h3>Camera credits</h3><p>Two self-directed studies. The homes were filmed by Kindel Media and Rene Strgar. I used their footage under the <a href="https://www.pexels.com/license/" rel="noreferrer">Pexels license</a>. No client affiliation is implied.</p>
+<details><summary>View source clips</summary><p>Oak &amp; glass · Kindel Media<br><a href="https://www.pexels.com/video/video-of-a-house-interior-7578546/" target="_blank" rel="noreferrer">7578546</a> &nbsp; <a href="https://www.pexels.com/video/video-of-house-interior-7578544/" target="_blank" rel="noreferrer">7578544</a> &nbsp; <a href="https://www.pexels.com/video/video-of-a-house-interior-7578554/" target="_blank" rel="noreferrer">7578554</a> &nbsp; <a href="https://www.pexels.com/video/video-of-a-house-interior-7578552/" target="_blank" rel="noreferrer">7578552</a> &nbsp; <a href="https://www.pexels.com/video/video-of-a-house-interior-7578553/" target="_blank" rel="noreferrer">7578553</a> &nbsp; <a href="https://www.pexels.com/video/video-of-a-house-interior-7578540/" target="_blank" rel="noreferrer">7578540</a> &nbsp; <a href="https://www.pexels.com/video/video-of-a-house-interior-7578547/" target="_blank" rel="noreferrer">7578547</a></p><p>In the shade · Rene Strgar<br><a href="https://www.pexels.com/video/luxurious-outdoor-patio-with-scenic-view-34874522/" target="_blank" rel="noreferrer">34874522</a> &nbsp; <a href="https://www.pexels.com/video/modern-luxury-villa-with-ocean-view-interiors-34874523/" target="_blank" rel="noreferrer">34874523</a> &nbsp; <a href="https://www.pexels.com/video/modern-minimalist-villa-living-room-interior-34874524/" target="_blank" rel="noreferrer">34874524</a></p></details></div>
+</section>
+</main>
+<footer class="frame"><a href="https://github.com/Vanilla99/cut/issues/new?title=Property%20film%20inquiry" rel="noreferrer">Ask about a property edit ↗</a><small>GitHub inquiries are public. Please omit personal details and private footage.</small></footer>
+<script>
+const films=[...document.querySelectorAll('video')];
+films.forEach(v=>{
+  v.addEventListener('play',()=>{films.forEach(u=>{if(v!==u)u.pause()});v.closest('.film')?.classList.add('played')});
+  v.addEventListener('ended',()=>v.closest('.film')?.classList.remove('played'));
+});
+document.querySelectorAll('.film button').forEach(b=>b.onclick=()=>{
+  const v=b.previousElementSibling;v.play().catch(()=>b.hidden=true);
+});
+const demo=document.querySelector('#demo');
+const examples={lights:"As the camera passes the pendant, the crop drifts left to hold the glass in view. I kept the room warm and softened the orange cast.",counter:"The window pulls the eye away from the island. I started the crop on the left, followed the worktop and lifted the midtones to keep the cabinetry visible.",patio:"The end of the move stays on the seating instead of drifting off into the hills. The stone and timber keep their warmer tones."};
+document.querySelectorAll('[data-demo]').forEach(k=>k.onclick=()=>{
+ const key=k.dataset.demo;
+ document.querySelectorAll('[data-demo]').forEach(a=>a.setAttribute('aria-pressed',a===k?'true':'false'));
+ document.querySelector('#explain').textContent=examples[key];
+ demo.poster=key+'.webp';demo.src=key+'.mp4';demo.muted=true;demo.play().catch(()=>{});
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)films.forEach(v=>v.pause())});
+</script>
+</body></html>
