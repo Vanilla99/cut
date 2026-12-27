@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f1e7"><meta name="description" content="测一下床架到柜门的距离，再量一扇门。转动俯视图里的柜门，看门边会不会碰到床。">
+<meta name="theme-color" content="#f5f1e7"><meta name="description" content="两种柜门，两种量法。在俯视图试开平开门，在正面图推开移门，看床边空隙与抽面遮挡。">
 <title>床边还能站人吗？ · 住进图纸</title>
 <style>
 :root{--ink:#183b33;--soft:#586b64;--orange:#a83e1b;--line:#c8c8b8;--ground:#f5f1e7}
@@ -62,11 +62,48 @@ input[type=number]{padding:2px 0;font-size:17px;width:65px}input[type=range]{hei
 .hint{display:block;padding:19px 0}.hint div{width:auto}.hint div+div{margin-top:16px}.hint p{font-size:14px}h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}
 }
 @media print{.actions,header a,footer a,input[type=range],#notice{display:none}body{width:96%}figure svg{max-height:335px}}
+[hidden]{display:none!important}
+.types{display:flex;gap:26px;align-items:center;border-bottom:1px solid var(--line)}
+.types button{padding:13px 0 11px;border-bottom:3px solid transparent;color:var(--soft);font-size:16px;font-weight:570}
+.types button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.types span{font-weight:420;color:var(--soft);margin-left:10px;font-size:14px}
+.track-box{margin:7px auto 0;max-width:520px}
+.track{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px}
+.track button{background:#fcf9f0;border:1px solid #cbccbd;border-radius:6px;padding:6px 14px;font-weight:560;font-size:14px}
+#sliding figure svg{background:#ede8dd}
+.track button[aria-pressed=true]{color:white;background:#1c4138;border-color:#1c4138}
+#frontLabel{font-weight:480;fill:#566963}
+.slide-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:16px}
+.slide-fields label{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:550}
+.slide-fields span{white-space:nowrap;color:var(--soft);font-size:14px;font-weight:400}
+.slide-fields input{width:calc(100% - 48px);color:var(--ink)}
+#offset{font-size:16px}
+#sliding .actions{gap:17px;flex-wrap:wrap}
+#sliding .primary{padding:11px 16px}
+#measureMsg{font-size:14px;color:var(--orange);min-height:22px}
+#sliding #explain{min-height:3.2em}
+button:disabled{opacity:.45;cursor:not-allowed}
+.commission{display:flex;gap:18px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:21px 0;font-size:15px}
+.commission p{color:var(--soft)}
+.commission a{white-space:nowrap}
+@media(min-width:781px) and (max-width:990px){#sliding .actions{gap:10px}.actions{gap:12px}.actions button{font-size:14px}.actions .primary{padding:10px}.types button{font-size:15px}}
+@media(max-width:780px){.types{gap:20px}.types button{font-size:15px;padding:10px 0 9px}.types span{display:none}
+#sliding main{gap:9px;padding-top:15px}
+#sliding .lead{font-size:14px}#sliding .result{margin-top:7px;padding-top:8px}
+#sliding .result strong{font-size:21px}#sliding #explain{min-height:0}
+#sliding figure svg{max-height:32vh;min-height:207px}
+.track button{padding:4px 12px;font-size:14px}.track{padding-bottom:1px}
+.track-box{margin:9px auto 0}#glide{height:21px}
+.slide-fields{margin:0;gap:7px 15px}.slide-fields label{font-size:14px;gap:3px}
+#sliding .actions{gap:14px}#sliding .primary{padding:10px 12px}
+.commission{display:block;font-size:14px}.commission a{display:inline-block;margin-top:8px}}
+@media(max-width:375px){.types button{font-size:14px}#sliding h1{font-size:26px}#sliding .actions{gap:10px}.actions button{font-size:13px}.slide-fields{gap:5px 10px}}
+@media print{.track-box,.types,.commission{display:none}}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><path d="M0 11h37" stroke="#183b33" stroke-width="2"/><circle cx="14" cy="11" r="9" fill="none" stroke="#183b33" stroke-width="2"/></svg>住进图纸</div><a href="home.html">看 33 秒三维演示 ↗</a></header>
-<main>
+<header><div class="brand"><svg width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><path d="M0 11h37" stroke="#183b33" stroke-width="2"/><circle cx="14" cy="11" r="9" fill="none" stroke="#183b33" stroke-width="2"/></svg>住进图纸</div><a href="https://vanilla99.github.io/cut/home.html">看 33 秒三维演示 ↗</a></header>
+<div class="types" role="tablist" aria-label="选择门型"><button role="tab" aria-selected="true" aria-controls="swing" id="swingTab">平开门<span>看床边还剩多少</span></button><button role="tab" aria-selected="false" aria-controls="sliding" id="slideTab">双扇移门<span>看抽屉会不会被挡</span></button></div><div id="swing" role="tabpanel" aria-labelledby="swingTab"><main>
 <section class="summary">
 <p class="kicker">卧室尺寸实验　01</p>
 <h1>柜门打开，床边还剩多少？</h1>
@@ -115,7 +152,72 @@ input[type=number]{padding:2px 0;font-size:17px;width:65px}input[type=range]{hei
 </section>
 </main>
 <section class="hint"><div><h2>怎么试才接近日常？</h2><p>拿胶带在地上标出床架外沿。找一块和门一样宽的纸板，按住铰链那头转动，再试着弯腰、拉开抽屉、取件衣服。</p></div><div><h2>只算了门边这一处</h2><p>假设床架与衣柜平行，床边覆盖开门范围。门板向外伸出的距离等于门宽乘开门角度的正弦。图中未计五金、把手和床品，也没把剩余距离当成人体通行标准。</p></div></section>
-<footer><span>尺寸在本机计算，无需上传户型图</span><a href="home.html">三维与剪辑作品集 ↗</a></footer>
+</div><div id="sliding" role="tabpanel" aria-labelledby="slideTab" hidden>
+<main>
+ <section class="summary">
+  <p class="kicker">卧室尺寸实验　02</p>
+  <h1>移门推到底，抽屉还卡吗？</h1>
+  <p class="lead">从柜口左边开始量。开口比抽面宽，仍可能挡住它。推一推门，再挪动抽屉试试。</p>
+  <div class="result" aria-live="polite"><strong id="verdict"></strong><p id="explain"></p></div>
+ </section>
+ <figure>
+  <svg id="frontView" viewBox="0 0 610 482" role="img" aria-label="两扇等宽移门与抽屉的正面图">
+   <defs>
+    <pattern id="slats" patternUnits="userSpaceOnUse" width="28" height="120"><path d="M9 0V120 M13 0V120" stroke="#bc9362" stroke-opacity=".33" stroke-width="1.5"/></pattern>
+    <pattern id="blocking" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(38)"><rect width="12" height="12" fill="#be4320"/><rect width="4" height="12" fill="#e5865d"/></pattern>
+    <path id="hanger" d="M0 0q0 -8 7 -8q8 0 7 8q-1 4 -7 6v6l34 21q2 6 -3 6h-62q-6 -1 -3 -6l34 -21" fill="none" stroke="#9d784d" stroke-width="3"/>
+   </defs>
+   <rect width="610" height="482" fill="#ede8dd"/>
+   <path d="M44 41v20m0 -10h522m0 -10v20" stroke="#24473c" stroke-width="2" fill="none"/>
+   <text x="305" y="33" text-anchor="middle" font-size="22" id="innerLabel"></text>
+   <rect x="32" y="72" width="546" height="303" fill="#946940" rx="5"/>
+   <rect x="44" y="85" width="522" height="273" fill="#fdf6e9"/>
+   <path d="M44 196H566M44 232H566" stroke-width="6" stroke="#d2ae7e" />
+   <path d="M44 115H566" stroke-width="4" stroke="#c7ac85"/>
+   <g><use href="#hanger" x="92" y="121"/><use href="#hanger" x="178" y="121"/><use href="#hanger" x="268" y="121"/><use href="#hanger" x="384" y="121"/><use href="#hanger" x="486" y="121"/></g>
+   <g id="drawer"><rect x="0" y="244" width="100" height="87" rx="4" fill="#40987c" fill-opacity=".95" stroke="#164b3f" stroke-width="3"/><path d="M39 266H61" stroke-linecap="round" stroke="#fff1ce" stroke-width="5"/></g>
+   <g id="backPane">
+    <rect width="100" height="271" y="86" fill="#c6aa7d" fill-opacity=".64"/><rect width="100" height="271" y="86" fill="url(#slats)" stroke="#775438" stroke-width="2"/>
+    <rect x="90" width="3" height="45" y="189" rx="1" fill="#6b4a34"/>
+   </g>
+   <g id="forePane">
+    <rect width="100" height="271" y="86" fill="#edc690" fill-opacity=".7"/><rect width="100" height="271" y="86" fill="url(#slats)" stroke="#875835" stroke-width="2"/>
+    <rect x="7" width="3" height="45" y="189" rx="1" fill="#795335"/>
+   </g>
+   <path id="slit" d="" fill="none" stroke="#163f36" stroke-width="3" stroke-dasharray="6 5"/>
+   <rect id="mask" y="243" height="89" fill="url(#blocking)"/>
+   <rect id="outline" y="243" height="89" stroke="#1d594a" stroke-width="3" fill="none" rx="4"/>
+   <path id="slitMeasure" d="" fill="none" stroke="#185344" stroke-width="3"/>
+   <text id="opening" x="305" y="437" font-size="25" text-anchor="middle"></text>
+   <text id="frontLabel" x="305" y="466" font-size="19" text-anchor="middle"></text>
+  </svg>
+  <figcaption><span>正视图 · 绿色为抽面，橙色为遮挡</span><span>两扇等宽移门</span></figcaption>
+  <div class="track-box">
+   <div class="track">
+    <button id="leftGap" aria-pressed="true">露出左边</button><button id="shutGap" aria-pressed="false">关好</button><button id="rightGap" aria-pressed="false">露出右边</button>
+   </div>
+   <input type="range" min="-100" max="100" step="1" value="-100" id="glide" aria-label="调整开口方向和大小">
+  </div>
+ </figure>
+ <section class="controls" aria-label="移门与抽屉尺寸">
+  <div class="slide-fields">
+   <label>柜口内宽<span><input id="span" value="120" min="20" max="650" type="number" step="0.1" inputmode="decimal"> 厘米</span></label>
+   <label>单侧最大开口<span><input id="clear" value="58" min="1" max="325" type="number" step="0.1" inputmode="decimal"> 厘米</span></label>
+   <label>抽面左边距<span><input id="left" value="6" min="0" max="650" type="number" step="0.1" inputmode="decimal"> 厘米</span></label>
+   <label>抽面宽<span><input id="front" value="54" min="1" max="650" type="number" step="0.1" inputmode="decimal"> 厘米</span></label>
+  </div>
+  <label for="moveLeft" class="row">左右挪动抽屉试试 <strong id="offset">6 cm</strong></label>
+  <input id="moveLeft" type="range" min="0" max="66" step=".1" value="6">
+  <div class="actions"><button type="button" id="better" class="primary">左移 4 厘米试试</button><button type="button" class="link" id="defaultGap">还原示例</button><button type="button" class="link" id="copyGap">复制结果</button></div>
+  <p id="measureMsg" role="status"></p>
+ </section>
+</main>
+<section class="hint">
+ <div><h2>从同一条边开始量</h2><p>正对柜子，从柜口内侧的左边量到抽面最左端，再量整块抽面。把门推到头，量实际露出的净宽，避开拉手、边框和限位器。这里用柜口内宽，不用柜体外宽。</p></div>
+ <div><h2>再看能不能往外拉</h2><p>图里假设双轨移门等宽，两侧开口对称，抽屉向正前方拉出。面板避开门边后，还要量抽屉拉出多远，核对把手、滑轨和床架。贴边表示没留余量。安装前请按实际五金复尺。</p></div>
+</section>
+</div>
+<aside class="commission"><div><h2>有两种摆法，拿不准选哪种？</h2><p>可以私信讨论三维试摆。先说尺寸和最担心的地方，不必发地址、电话或完整户型图。</p></div><a href="https://www.bilibili.com/video/BV1Ea25z6Esn/">去 B 站看演示，点头像私信 ↗</a></aside><footer><span>尺寸留在本机 · AI 辅助制作</span><a href="https://vanilla99.github.io/cut/home.html">三维与剪辑作品集 ↗</a></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -188,6 +290,134 @@ $('copy').onclick=async()=>{
   const summary='床架到柜门 '+$('distance').value+' 厘米，'+$('caption').textContent+'。'+$('answer').textContent+'。按平面估算，未计五金和床品。';
   try{await navigator.clipboard.writeText(summary);$('notice').textContent='已复制尺寸和估算结果。'}catch{$('notice').textContent=summary}
 };
-update();
+// All widths use the same left-hand reference. Units are centimetres.
+function geometry({span,clear,left,front},fraction){
+ if(clear*2>span)return {invalid:'clear'}
+ if(left+front>span+1e-8)return {invalid:'left'}
+ const fromLeft=fraction>=0
+ const gap=clear*Math.abs(fraction)
+ const start=fromLeft?0:span-gap
+ const end=fromLeft?gap:span
+ const stop=left+front
+ const seen=Math.max(0,Math.min(stop,end)-Math.max(left,start))
+ const edge=fromLeft?gap-stop:left-start
+ return {fromLeft,gap,start,end,stop,seen,blocked:Math.max(0,front-seen),
+  spare:Math.abs(edge)<1e-8?0:edge,frontPanel:fromLeft?gap:0,rearPanel:fromLeft?clear:clear-gap,
+  best:Math.max(clear-stop,left-(span-clear)),side:clear-stop>=left-(span-clear)?'左':'右'}
+}
+
+const dims=['span','clear','left','front'],baseMeasure=[120,58,6,54],mm=x=>Math.round(x*1000)/1000
+const human=x=>x&&Math.abs(x)<.09999999?'不足 0.1':String(round(x))
+let summaryGap=''
+function calcGap(){
+ const values=Object.fromEntries(dims.map(key=>[key,Number($(key).value)])),f=-$('glide').value/100
+ const {span,clear,left,front}=values
+ const g=geometry(values,f)
+ const invalid=dims.find(id=>!$(id).value||!$(id).validity.valid)||g.invalid
+ $('measureMsg').textContent=''
+ for(const id of dims)set(id,'aria-invalid',String(invalid===id))
+ for(const id of ['copyGap','better','glide','moveLeft','leftGap','shutGap','rightGap'])$(id).disabled=!!invalid
+ $('frontView').style.opacity=invalid?'.18':'1'
+ set('frontView','aria-hidden',String(!!invalid))
+ if(invalid){
+  $('verdict').textContent='再看看这组尺寸'
+  $('explain').textContent=!$(invalid).validity.valid||!$(invalid).value?'请填写 '+$(invalid).min+' 到 '+$(invalid).max+' 厘米，最多一位小数。':invalid==='clear'?'两扇等宽移门完全叠合时，单侧净开口不能大于柜口的一半。':'抽面左边距加上宽度超过了柜口内宽。'
+  $('offset').textContent='—'
+  $('opening').textContent='尺寸待补充';$('frontLabel').textContent='';$('innerLabel').textContent=''
+  return
+ }
+ const scale=522/span
+ const px=v=>44+v*scale
+ const pane=(name,x,w)=>set(name,'transform','translate('+px(x)+' 0) scale('+(w*scale/100)+' 1)')
+ pane('drawer',left,front)
+ pane('forePane',g.frontPanel,span-clear)
+ pane('backPane',g.rearPanel,span-clear)
+ set('mask','x',px(g.fromLeft?left+g.seen:left));set('mask','width',g.blocked*scale)
+ set('outline','x',px(left));set('outline','width',front*scale)
+ const edge=px(g.fromLeft?g.end:g.start)
+ set('slit','d',f?'M'+edge+' 78V386':'')
+ set('slitMeasure','d',f?'M'+px(g.start)+' 383v19m0 -9H'+px(g.end)+'m0 -10v19':'')
+ const current=g.gap===0?'柜门闭合':(g.fromLeft?'左':'右')+'侧开口 '+human(g.gap)+' 厘米'
+ const chunk='抽面位于 '+left+' 至 '+round(g.stop)+' 厘米处'
+ $('innerLabel').textContent='柜口内宽 '+span+' 厘米'
+ $('opening').textContent=current
+ $('frontLabel').textContent=chunk+'（从左量）'
+ $('offset').textContent=left+' cm'
+ $('moveLeft').max=mm(span-front)
+ $('moveLeft').value=left
+ set('glide','aria-valuetext',current)
+ for(const [k,v]of [['leftGap',1],['rightGap',-1],['shutGap',0]])set(k,'aria-pressed',String(f===v))
+ let answer,detail
+ if(!f){
+  answer='门已合上'
+  detail='把门推到一边，看看绿色的抽面能否全部露出来。'
+ }else if(g.spare<0){
+  answer=g.seen<1e-8?'整块抽面都被挡住':'抽面被挡住 '+human(g.blocked)+' 厘米'
+  if(Math.abs(f)<1)detail='当前开口还没推到头，继续向一侧推试试。'
+  else if(g.best>g.spare&&g.side!==(g.fromLeft?'左':'右'))detail='试试露出'+g.side+'边，那一侧更接近抽屉所在的位置。'
+  else detail=chunk+'，开口从 '+round(g.start)+' 到 '+round(g.end)+' 厘米。'
+ }else if(g.spare===0){
+  answer='刚好贴边，没留余量'
+  detail=chunk+'。门边和抽面相齐，实际开合还要留出五金空间。'
+ }else{
+  answer='门边留出 '+human(g.spare)+' 厘米'
+  detail=chunk+'。正面没有遮挡，拉出时还要检查滑轨和床边距离。'
+ }
+ $('verdict').textContent=answer;$('explain').textContent=detail
+ set('frontView','aria-label',current+'，'+chunk+'。'+answer)
+ summaryGap='两扇等宽移门。柜口内宽 '+span+' 厘米，单侧最大开口 '+clear+' 厘米，抽面左边距 '+left+' 厘米，抽面宽 '+front+' 厘米。'+current+'。'+answer+'。仅按正面估算，请按五金和拉出距离复尺。'
+ $('better').textContent=left===6&&front===54&&span===120&&clear===58?'试试左移 4 厘米':'看另一侧'
+}
+for(const id of dims)$(id).oninput=calcGap
+$('glide').oninput=calcGap
+$('moveLeft').oninput=()=>{$('left').value=$('moveLeft').value;calcGap()}
+function reveal(position,animate=true){
+ stop()
+ const start=performance.now(),a=Number($('glide').value)
+ if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches){$('glide').value=position;calcGap();return}
+ function draw(t){
+  const q=Math.min(1,Math.max(0,(t-start)/520))
+  $('glide').value=Math.round(a+(position-a)*q*q*(3-2*q))
+  calcGap()
+  if(q<1)anim=requestAnimationFrame(draw);else anim=0
+ }
+ anim=requestAnimationFrame(draw)
+}
+for(const [key,pos]of [['leftGap',-100],['rightGap',100],['shutGap',0]])$(key).onclick=()=>reveal(pos)
+for(const id of [...dims,'glide','moveLeft'])$(id).addEventListener('input',stop)
+$('defaultGap').onclick=()=>{dims.forEach((key,i)=>$(key).value=baseMeasure[i]);reveal(-100,false)}
+$('better').onclick=()=>{
+ if(Number($('left').value)===6&&Number($('front').value)===54&&Number($('span').value)===120&&Number($('clear').value)===58){
+  $('left').value=2
+  reveal(-100,false)
+ }else reveal(Number($('glide').value)<0?100:-100)
+}
+$('copyGap').onclick=async()=>{
+ stop();calcGap()
+ if($('copyGap').disabled)return
+ const note=summaryGap
+ try{await navigator.clipboard.writeText(note);$('measureMsg').textContent='已复制尺寸和遮挡结果。'}catch{$('measureMsg').textContent=note}
+}
+function selectType(){
+ stop()
+ const sliding=location.hash==='#slide'
+ $('swing').hidden=sliding;$('sliding').hidden=!sliding
+ for(const [key,active]of [['swingTab',!sliding],['slideTab',sliding]])set(key,'aria-selected',String(active))
+ document.title=sliding?'移门会挡住抽屉吗？ · 住进图纸':'柜门打开，床边还剩多少？ · 住进图纸'
+ if(sliding)calcGap();else update()
+}
+for(const id of ['swingTab','slideTab'])$(id).onkeydown=e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+ e.preventDefault()
+ const dest=$(id==='swingTab'?'slideTab':'swingTab')
+ dest.focus();dest.click()
+}
+for(const [id,h]of [['swingTab','hinge'],['slideTab','slide']])$(id).onclick=()=>{
+ if(location.hash!=='#'+h)history.pushState(null,'','#'+h)
+ selectType()
+}
+window.addEventListener('hashchange',selectType)
+selectType()
+
 </script>
 </body></html>

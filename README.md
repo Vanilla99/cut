@@ -8,7 +8,7 @@
 
 家居片的卧室、平开柜门及织物从零建模。图解里用同一组尺寸推演柜门开合，更换五金、床架或外伸物后，应以实际测量为准。
 
-[输入自己的尺寸试开柜门](https://vanilla99.github.io/cut/try.html)。输入只在浏览器中计算。
+[试开平开门](https://vanilla99.github.io/cut/try.html)　·　[看看移门会不会挡住抽屉](https://vanilla99.github.io/cut/try.html#slide)。柜口能露出 58 厘米，抽面只有 54 厘米，仍可能拉不出来。点「试试左移 4 厘米」比较结果。计算和输入都留在浏览器，只估算同宽双扇移门的对称开口。
 
 [Two homes in natural light](https://vanilla99.github.io/cut/homes/) · Two vertical property films with three side-by-side comparisons. Licensed footage by Kindel Media and Rene Strgar. See the clip credits on the page.
 
