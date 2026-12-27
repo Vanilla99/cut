@@ -11,3 +11,7 @@
 [输入自己的尺寸试开柜门](https://vanilla99.github.io/cut/try.html)。输入只在浏览器中计算。
 
 [Two homes in natural light](https://vanilla99.github.io/cut/homes/) · Two vertical property films with three side-by-side comparisons. Licensed footage by Kindel Media and Rene Strgar. See the clip credits on the page.
+
+[三支产品短片](https://vanilla99.github.io/cut/reels/)展示蜂蜜、抹茶和手工陶器。每支影片附有制作说明。
+
+[上场 · 颁奖视频制作](https://vanilla99.github.io/cut/awards/)把 Excel 名单和照片在电脑浏览器里合成横屏视频。可从[20 人彩排包](https://vanilla99.github.io/cut/awards/practice.zip)开始。两位同名获奖者用不同照片名区分。内置及练习用肖像由 ImageGen 生成，人物均为虚构。示例配乐由 Sound 生成。页面的「素材与许可」列出程序所用的开源组件、版本与许可。
