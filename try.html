@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e7"><meta name="description" content="测一下床架到柜门的距离，再量一扇门。转动俯视图里的柜门，看门边会不会碰到床。">
+<title>床边还能站人吗？ · 住进图纸</title>
+<style>
+:root{--ink:#183b33;--soft:#586b64;--orange:#a83e1b;--line:#c8c8b8;--ground:#f5f1e7}
+*{box-sizing:border-box}
+html{font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--ground);color:var(--ink);font-variant-numeric:tabular-nums}
+body,p,h1,h2,figure{margin:0}
+body{width:min(90%,1160px);margin:auto}
+button,a,input{font:inherit;color:inherit}
+button,a{cursor:pointer;text-underline-offset:5px}
+button{border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ca7558;outline-offset:4px}
+header,footer,.row,.links,.actions,.result,figcaption,.hint{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid var(--line)}
+header a,footer a,figcaption,footer{font-size:14px}
+.brand{font-size:20px;font-weight:700;letter-spacing:.05em}
+.brand svg{vertical-align:-3px;margin-right:14px}
+main{display:grid;grid-template-columns:1.19fr 1fr;column-gap:6%;grid-template-areas:"drawing summary" "drawing controls";padding:45px 0 34px;align-items:start}
+.summary{grid-area:summary}
+.kicker{font-size:15px;color:var(--orange);letter-spacing:.14em;font-weight:550}
+h1{font-size:clamp(31px,3.3vw,45px);letter-spacing:-.05em;line-height:1.35;margin:10px 0 9px}
+.lead{font-size:16px;color:var(--soft)}
+figure{grid-area:drawing;align-self:center}
+figure svg{display:block;width:100%;height:auto;background:#ece7da;border-radius:4px}
+svg text{font-family:inherit;fill:var(--ink);font-weight:600}
+figcaption{color:var(--soft);padding:10px 0;flex-wrap:wrap}
+.controls{grid-area:controls}
+.result{margin:20px 0 0;padding:14px 0 18px;gap:2px;align-items:start;flex-direction:column;border-block:1px solid var(--line)}
+.result strong{font-size:clamp(22px,2.2vw,32px);line-height:1.35;color:var(--orange)}
+.result p{font-size:15px;min-height:24px}
+.row{margin:18px 0 1px;font-size:16px;font-weight:590}
+.row strong{font-size:19px}
+input[type=range]{margin:0;width:100%;height:29px;accent-color:var(--ink);cursor:ew-resize;display:block}
+input[type=number]{width:76px;text-align:center;padding:3px 0;border:1px solid var(--line);background:#fffdf6;font-size:18px;font-weight:650;border-radius:5px;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[aria-invalid=true]{border-color:var(--orange)}
+.actions{justify-content:flex-start;margin:20px 0 10px;gap:24px}
+.actions button{font-size:15px;font-weight:550}
+.primary{border-radius:5px;background:var(--ink);color:#fffef3;padding:11px 20px}
+.primary:hover{background:#27574b}
+.link{text-decoration:underline}
+.link:hover,a:hover{color:var(--orange)}
+#notice{font-size:14px;color:var(--orange);min-height:22px}
+.hint{border-block:1px solid var(--line);padding:24px 0 27px;gap:8%;align-items:start}
+.hint div{width:48%}
+h2{font-size:19px;margin-bottom:5px}
+.hint p,footer{color:var(--soft);font-size:15px}
+footer{padding-bottom:42px;font-size:13px}
+@media(max-width:780px){
+body{width:90%;max-width:535px}header{padding:14px 0}.brand{font-size:17px}.brand svg{width:25px;margin-right:8px}header a{font-size:13px}
+main{display:flex;flex-direction:column;gap:13px;padding:22px 0 16px}main>*{width:100%}.kicker{font-size:13px}
+h1{font-size:30px;margin:6px 0}.lead{font-size:15px}.result{margin:11px 0 0;border-bottom:none;padding:11px 0 0}.result p{font-size:14px}
+figure svg{max-height:36vh;min-height:223px}
+figcaption{font-size:12px;padding:6px 0 0;gap:4px}.row{margin:9px 0 2px;font-size:15px}.controls .row:first-child{margin-top:0}
+input[type=number]{padding:2px 0;font-size:17px;width:65px}input[type=range]{height:25px}
+.actions{gap:17px;margin-top:13px}.actions button{font-size:14px}.primary{padding:11px 14px}
+.hint{display:block;padding:19px 0}.hint div{width:auto}.hint div+div{margin-top:16px}.hint p{font-size:14px}h2{font-size:17px}footer{flex-wrap:wrap;gap:5px}
+}
+@media print{.actions,header a,footer a,input[type=range],#notice{display:none}body{width:96%}figure svg{max-height:335px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><path d="M0 11h37" stroke="#183b33" stroke-width="2"/><circle cx="14" cy="11" r="9" fill="none" stroke="#183b33" stroke-width="2"/></svg>住进图纸</div><a href="home.html">看 33 秒三维演示 ↗</a></header>
+<main>
+<section class="summary">
+<p class="kicker">卧室尺寸实验　01</p>
+<h1>柜门打开，床边还剩多少？</h1>
+<p class="lead">关上柜门，量床架外沿到门面的距离，再量一扇门的宽度。单位都是厘米。</p>
+<div class="result" aria-live="polite"><strong id="answer">门边还剩 10 厘米</strong><p id="advice">开到直角时，试试能否站在门的侧面拿衣服。</p></div>
+</section>
+<figure>
+<svg id="plan" viewBox="0 0 610 480" role="img" aria-label="床与衣柜的俯视图">
+<defs>
+<pattern id="floor" width="298" height="116" patternUnits="userSpaceOnUse"><path d="M0 0H298M0 58H298M0 0V58M102 58V116" stroke="#d8d2c5" fill="none" stroke-width="1.2"/></pattern>
+<pattern id="grain" width="13" height="100" patternUnits="userSpaceOnUse"><path d="M2 0V100M10 0V100" stroke="#cca371" stroke-width="2"/></pattern>
+</defs>
+<rect width="610" height="480" fill="url(#floor)"/>
+<g id="bed">
+<rect x="-500" y="0" width="500" height="480" fill="#b88359"/>
+<rect x="-500" y="-30" width="489" height="483" rx="32" fill="#fff9e8"/>
+<path d="M-500 105H-12M-500 114H-12" stroke="#e7dccb" stroke-width="2"/>
+<rect x="-500" y="303" width="492" height="144" rx="9" fill="#456b62"/>
+<path d="M-500 319H-8M-500 325H-8M-500 431H-8" stroke="#b8cdb5" stroke-width="2"/>
+<text x="-28" y="222" font-size="24" text-anchor="end">床架</text></g>
+<g id="cabinet">
+<rect x="10" width="490" height="480" fill="#c09464"/><rect x="21" width="470" height="480" fill="#e0bd8f"/>
+<rect x="21" width="470" height="480" fill="url(#grain)"/>
+<path d="M0 0V480M0 366H420" fill="none" stroke="#a4774e" stroke-width="5"/>
+<text x="27" y="222" font-size="24">衣柜</text>
+</g>
+<g stroke="#24473c" stroke-width="2" fill="none"><path id="full"/><path id="leafGuide" stroke="#a84620" stroke-dasharray="7 6"/></g>
+<text id="fullText" x="305" y="43" font-size="24" text-anchor="middle">60 厘米</text>
+<path id="sweep" fill="#c05e2a" fill-opacity=".12"/><path id="door" stroke="#b7481e" fill="none" stroke-width="12" stroke-linecap="round"/>
+<circle id="pivot" r="9" cy="366" fill="#fff5db" stroke="#16382e" stroke-width="4"/>
+<circle id="end" r="6" fill="#b7481e"/>
+<path id="guide" fill="none" stroke="#a93e1b" stroke-width="3"/>
+<text id="free" y="446" text-anchor="middle" font-size="25" style="fill:#9d3515"></text>
+</svg>
+<figcaption><span>俯视图 · 圆点为铰链</span><span id="caption">柜门 50 厘米 · 开到 90°</span></figcaption>
+</figure>
+<section class="controls" aria-label="卧室尺寸">
+<div class="row"><label for="distance">床架到柜门</label><div><input id="distance" type="number" min="10" max="180" step="1" inputmode="numeric" value="60"> 厘米</div></div>
+<input id="distanceBar" type="range" min="10" max="180" value="60" aria-label="调整床架距离">
+<div class="row"><label for="width">单扇柜门宽</label><div><input id="width" type="number" min="20" max="90" step="1" inputmode="numeric" value="50"> 厘米</div></div>
+<input id="widthBar" type="range" min="20" max="90" value="50" aria-label="调整门宽">
+<div class="row"><label for="angle">试开角度</label><strong id="degrees">90°</strong></div>
+<input id="angle" type="range" min="0" max="90" value="90">
+<div class="actions"><button class="primary" id="play" type="button">开一次门</button><button type="button" class="link" id="reset">还原示例</button><button type="button" class="link" id="copy">复制这组尺寸</button></div>
+<p id="notice" role="status"></p>
+</section>
+</main>
+<section class="hint"><div><h2>怎么试才接近日常？</h2><p>拿胶带在地上标出床架外沿。找一块和门一样宽的纸板，按住铰链那头转动，再试着弯腰、拉开抽屉、取件衣服。</p></div><div><h2>只算了门边这一处</h2><p>假设床架与衣柜平行，床边覆盖开门范围。门板向外伸出的距离等于门宽乘开门角度的正弦。图中未计五金、把手和床品，也没把剩余距离当成人体通行标准。</p></div></section>
+<footer><span>尺寸在本机计算，无需上传户型图</span><a href="home.html">三维与剪辑作品集 ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rad=Math.PI/180;
+const round=x=>Math.round(10*x)/10;
+const display=x=>Math.abs(x)<1e-7?'0':x<.1?'不足 0.1':String(round(x));
+let anim;
+function stop(){if(anim)cancelAnimationFrame(anim);anim=0}
+function leg(d,w,a) {
+  const stopAt = d<w?Math.asin(d/w)/rad:90;
+  const open = Math.min(a,stopAt);
+  const reach = w*Math.sin(open*rad);
+  return {stopAt,open,reach,free:Math.max(0,d-reach)};
+}
+const set=(id,key,v)=>$(id).setAttribute(key,v);
+function update(a=Number($('angle').value)){
+  const d=Number($('distance').value), w=Number($('width').value);
+  const invalid=['distance','width'].find(id=>!$(id).value||!$(id).validity.valid);
+  for(const id of ['distance','width'])set(id,'aria-invalid',String(id===invalid));
+  for(const id of ['play','copy']) $(id).disabled=Boolean(invalid);
+  $('notice').textContent='';
+  if(invalid){
+    const el=$(invalid);
+    $('plan').style.opacity='.3';
+    $('answer').textContent=invalid==='distance'?'请填床架到柜门的距离':'请填一扇门的宽度';
+    $('advice').textContent='输入 '+el.min+' 到 '+el.max+' 之间的整数，单位为厘米。';
+    $('caption').textContent='尺寸待补充';return;
+  }
+  $('plan').style.opacity='1';
+  const {stopAt,open,reach,free}=leg(d,w,a);
+  const unit=Math.min(386/d,260/w);
+  const cx=305+unit*d/2, bx=610-cx, cy=366, r=w*unit;
+  const x=cx-reach*unit, y=cy-r*Math.cos(open*rad);
+  const contact=free<.000001;
+  set('bed','transform','translate('+bx+' 0)'); set('cabinet','transform','translate('+cx+' 0)');
+  set('full','d','M'+bx+' 51v26 m0 -13H'+cx+'m0 -13v26');
+  $('fullText').textContent=d+' 厘米';
+  set('leafGuide','d','M'+cx+' '+(cy-r)+' A'+r+' '+r+' 0 0 0 '+(cx-r*Math.sin(stopAt*rad))+' '+(cy-r*Math.cos(stopAt*rad)));
+  set('sweep','d','M'+cx+' '+cy+'V'+(cy-r)+' A'+r+' '+r+' 0 0 0 '+x+' '+y+'Z');
+  set('pivot','cx',cx);set('end','cx',x);set('end','cy',y);
+  set('door','d','M'+cx+' '+cy+' L'+x+' '+y);
+  set('guide','d','M'+bx+' 389v23m0 -12H'+x+'m0 -11v23');
+  set('free','x',Math.max(135,(bx+x)/2));$('free').textContent=contact?'碰到床架':'余 '+display(free)+' 厘米';
+  $('answer').textContent=contact?'开到约 '+round(open)+'° 就碰到床架':'门边还剩 '+display(free)+' 厘米';
+  $('advice').textContent=d<w?'开到 90° 还差 '+(w-d)+' 厘米，碰到床架时门会停下。':d===w?'开到直角时，门边和床架刚好相碰。':(open>=89.99?'开到直角了。试试看，站在侧面能拿到衣服吗？':'如果开到 90°，门边还剩 '+(d-w)+' 厘米。');
+  $('degrees').textContent=Math.round(a)+'°';$('caption').textContent='门宽 '+w+' 厘米 · 实际开到 '+round(open)+'°';
+  set('plan','aria-label',d+' 厘米过道，'+w+' 厘米柜门，'+$('answer').textContent);
+}
+for(const id of ['distance','width']){
+  const field=$(id),slider=$(id+'Bar');
+  slider.oninput=()=>{stop();field.value=slider.value;update()};
+  field.oninput=()=>{stop();if(field.value&&field.validity.valid)slider.value=field.value;update()};
+}
+$('angle').oninput=()=>{stop();update()};
+$('reset').onclick=()=>{stop();$('distanceBar').value=$('distance').value=60;$('widthBar').value=$('width').value=50;$('angle').value=90;update()};
+$('play').onclick=()=>{
+  stop();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('angle').value=Number($('angle').value)>0?0:90;update();return}
+  const start=performance.now();
+  function show(t){
+    const q=Math.min(1,Math.max(0,(t-start)/1430));
+    const target=90*q*q*(3-2*q);
+    $('angle').value=Math.round(target);update(target);
+    if(q<1)anim=requestAnimationFrame(show);else anim=0;
+  }
+  anim=requestAnimationFrame(show);
+};
+$('copy').onclick=async()=>{
+  stop();update();
+  const summary='床架到柜门 '+$('distance').value+' 厘米，'+$('caption').textContent+'。'+$('answer').textContent+'。按平面估算，未计五金和床品。';
+  try{await navigator.clipboard.writeText(summary);$('notice').textContent='已复制尺寸和估算结果。'}catch{$('notice').textContent=summary}
+};
+update();
+</script>
+</body></html>
