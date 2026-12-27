@@ -1,8 +1,8 @@
 # 上场 · 颁奖视频制作
 
-[打开制作页](https://vanilla99.github.io/cut/awards/)　·　[下载 20 人练习包](https://vanilla99.github.io/cut/awards/practice.zip)　·　[制作 LED 测试图](https://vanilla99.github.io/cut/screen/)
+[打开制作页](https://vanilla99.github.io/cut/awards/)　·　[40 秒操作示范](https://www.bilibili.com/video/BV1oZ2LzrEup/)　·　[下载 20 人练习包](https://vanilla99.github.io/cut/awards/practice.zip)　·　[制作 LED 测试图](https://vanilla99.github.io/cut/screen/)
 
-名单里有两位程远。译制组这位得了最佳字幕翻译奖，声音组那位得了最佳现场调音奖。两张照片都叫程远，交给谁去分？
+名单里有两位程远。译制组这位得了最佳字幕翻译奖，声音组那位得了最佳现场调音奖。两张照片都用姓名命名，怎么区分？
 
 给表格加一列「照片名」。第 7 行获奖者用 `07.jpg`，第 13 行用 `13.jpg`。照片乱序选择也能对应。下面是同一条 130 秒 MP4 的第 44 秒和第 80 秒。
 
