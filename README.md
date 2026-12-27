@@ -21,3 +21,5 @@
 [Frame Check](https://vanilla99.github.io/cut/frame/?lang=en) shows what happens to a poster or video frame on a different screen. Load a local image or clip, enter the active wall resolution and save a PNG comparing Fit and Fill. Media stays in the browser. The example is an imaginary event illustrated with ImageGen. [中文界面](https://vanilla99.github.io/cut/frame/?lang=zh)
 
 [Two working product demos](https://vanilla99.github.io/cut/demos/?lang=en) · Frame Check and a spreadsheet-based award editor. English and Mandarin narration with captions in both languages. [中英双语产品演示](https://vanilla99.github.io/cut/demos/?lang=zh)
+
+[四个人换到普通投影，还剩几个？](https://vanilla99.github.io/cut/frame/?lang=zh&sample=credits) 用第 18.5 秒的合影测试 3∶1 原片的两种缩放方式。两侧各裁 660 像素，或上下各加 220 像素黑边。[English example](https://vanilla99.github.io/cut/frame/?lang=en&sample=credits)
