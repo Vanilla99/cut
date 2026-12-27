@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{--bg:#f6f4ee;--ink:#262920;--ash:#64645c;--rule:#26292030;--hot:#a74420;--gap:clamp(18px,2vw,30px);--serif:"Iowan Old Style","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif;background:var(--bg);color:var(--ink);font:15px/1.46 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{margin:0 auto;max-width:min(1220px,calc(max(272px, (100svh - 199px) * .5625) * 3 + 2 * var(--gap) + 72px));padding:0 36px 32px}
+[hidden]{display:none!important}
+h1,p,h2{margin:0}
+header,header h1,header p,.meta,.caption,.watch,summary{display:flex;align-items:center}
+header{padding:clamp(16px,3.1vh,40px) 0 clamp(13px,2.1vh,25px);justify-content:space-between;border-bottom:1px solid var(--ink);margin:0 0 clamp(13px,2.3vh,32px)}
+h1{font-size:clamp(22px,2vw,33px);letter-spacing:-.066em;font-weight:680;gap:8px}
+h1 img{width:1.32em;height:1.32em}
+header p{font:italic clamp(17px,1.72vw,27px)/1.1 var(--serif);letter-spacing:-.02em}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+article{min-width:0}
+.meta{display:flex;gap:10px;font-size:12px;line-height:1.4;margin:0 0 10px;letter-spacing:.05em;font-weight:540}
+.meta b{font:600 12px ui-monospace,monospace;color:var(--hot)}
+.meta span{text-transform:uppercase;font-size:11px;letter-spacing:.1em}
+.meta time{margin-left:auto;font:11px ui-monospace,monospace;color:var(--ash);letter-spacing:0}
+.frame{aspect-ratio:9/16;position:relative;background:#dddbd1;isolation:isolate;overflow:hidden;border-radius:3px}
+video{display:block;width:100%;height:100%;object-fit:cover;background-color:#d7d4c7}
+.watch{position:absolute;inset:0;justify-content:flex-start;align-items:flex-end;padding:0 0 5.6% 5.6%;border:0;background:linear-gradient(transparent 76%,#191d1119);cursor:pointer;border-radius:0;width:100%;height:100%;color:white}
+.watch svg{display:block;background:#fffdf1ed;color:#22271f;fill:currentColor;width:clamp(42px,4.1vw,59px);height:auto;border-radius:50%;box-shadow:0 2px 10px #0001;transition:background .25s,transform .25s}
+.watch:hover svg{background:#fff;transform:scale(1.07)}
+.frame a{display:block;padding:20px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:4px}.watch:focus-visible,video:focus-visible{outline:3px solid white;outline-offset:-6px}
+.caption{position:relative;flex-direction:column;align-items:stretch;padding:15px 0 3px}
+h2{font:500 clamp(21px,2.07vw,32px)/1.17 var(--serif);letter-spacing:-.038em}
+details{padding-top:9px}
+summary{width:fit-content;gap:8px;list-style:none;color:var(--ash);font:500 12px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
+summary::-webkit-details-marker{display:none}summary:hover{color:var(--hot)}
+summary i{position:relative;width:10px;height:10px}summary i:after,summary i:before{content:"";width:10px;height:1px;background:currentColor;top:45%;left:0;position:absolute}summary i:after{transform:rotate(90deg)}details[open] summary i:after{display:none}
+.notes{margin-top:12px;padding:12px 1px;font-size:13px;line-height:1.62;border-block:1px solid var(--rule)}
+.notes p+p{margin-top:9px}.notes p:last-child{color:var(--ash);font-size:12px}
+a{color:var(--hot);text-underline-offset:3px}.notes a{padding:4px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:1000px){body{padding-inline:22px}h2{font-size:clamp(19px,2.6vw,24px)}.meta span{font-size:10px}}
+@media(max-width:720px){
+ body{padding:0 max(19px,env(safe-area-inset-left)) 34px;max-width:462px}header{margin-bottom:18px;padding-block:17px 12px}
+ main{grid-template-columns:minmax(0,1fr);gap:34px}article:not(:first-child){border-top:1px solid var(--rule);padding-top:20px}
+ .frame{max-width:min(100%,max(242px,calc((100svh - 195px) * .5625)));margin:auto}
+ .meta,.caption{max-width:min(100%,max(242px,calc((100svh - 195px) * .5625)));margin-inline:auto}
+ h1{font-size:22px}h1 img{width:28px;height:28px}header p{font-size:17px}.caption{padding-top:12px}h2{font-size:26px}
+ summary{font-size:13px}details{padding-top:5px}.watch svg{width:47px}
+}
+@media(max-width:360px){header p{font-size:15px}h1{font-size:19px}.watch svg{width:42px}}
+@media(prefers-reduced-motion:reduce){.watch svg{transition:none}}
