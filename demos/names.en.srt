@@ -1,0 +1,63 @@
+1
+00:00:00,160 --> 00:00:02,200
+An awards video for a year-end party.
+
+2
+00:00:02,210 --> 00:00:05,460
+20 names, and two of them are Cheng Yuan.
+
+3
+00:00:05,480 --> 00:00:08,280
+One translates subtitles. The other mixes live sound.
+
+4
+00:00:08,290 --> 00:00:10,140
+How do we keep their photos straight?
+
+5
+00:00:10,150 --> 00:00:12,460
+Add a photo filename column to the spreadsheet.
+
+6
+00:00:12,470 --> 00:00:15,140
+07 for this person, 13 for the other.
+
+7
+00:00:15,160 --> 00:00:17,320
+Import the list, then match photos.
+
+8
+00:00:17,330 --> 00:00:20,280
+Select all 20 at once, in any order.
+
+9
+00:00:20,300 --> 00:00:22,870
+Open the match report and check each pair.
+
+10
+00:00:22,890 --> 00:00:24,830
+Same name, two different faces.
+
+11
+00:00:24,850 --> 00:00:27,450
+Six seconds each, plus an intro and outro.
+
+12
+00:00:27,470 --> 00:00:28,880
+Two minutes and ten seconds.
+
+13
+00:00:28,910 --> 00:00:30,280
+Last-minute changes?
+
+14
+00:00:30,290 --> 00:00:32,850
+Save an editable copy before exporting.
+
+15
+00:00:32,880 --> 00:00:35,660
+Practice with the 20 fictional portraits.
+
+16
+00:00:35,690 --> 00:00:39,520
+When you use real photos, they stay on your computer.

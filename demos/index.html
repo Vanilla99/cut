@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Two original software explainers by Vanilla99. Try the working products, see the edits, and switch between English and Chinese.">
+<meta property="og:image" content="https://vanilla99.github.io/cut/demos/frame.jpg">
+<meta name="theme-color" content="#f7f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%230e332d' width='40' height='40' rx='8'/%3E%3Cpath fill='%23f4f2df' d='M5 10h7l6 13 7-13h8L20 32h-4z'/%3E%3C/svg%3E">
+<title>Two product films · Vanilla99</title>
+<style>
+:root{--paper:#f7f6ef;--text:#182729;--green:#0b5946;--blue:#38524e;--soft:#56645e;--line:#ccd3c9;--red:#a53c16;--mono:ui-monospace,Menlo,Consolas,monospace;background:var(--paper);color:var(--text);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92.5%,1370px)}
+h1,h2,p,figure{margin:0}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+:is(a,button,video,summary):focus-visible{outline:3px solid var(--red);outline-offset:5px}
+header,nav,footer,.row,.brand,figcaption,.kicker,.time,.more,.actions{display:flex;gap:20px;align-items:center;justify-content:space-between}
+header,footer{font-size:14px;font-weight:540}
+header{border-bottom:1px solid var(--line);height:72px}
+.brand{font-size:22px;font-weight:720;letter-spacing:-.03em;gap:10px;text-decoration:none;color:inherit}
+.brand svg{width:30px;height:30px}
+nav a,footer a{color:var(--text);text-decoration:none}
+nav a:hover,footer a:hover,nav button:hover{text-decoration:underline;text-underline-offset:4px}
+nav button{font-weight:580}
+.intro{padding:23px 0 29px;align-items:baseline;flex-wrap:wrap;gap:12px}
+h1{font-size:clamp(26px,3.14vw,47px);font-weight:640;letter-spacing:-.05em;line-height:1.28}
+.intro p{color:var(--soft);font-size:15px}
+article{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(280px,1fr);gap:clamp(21px,3.2vw,64px);align-items:center;padding:0 0 38px;scroll-margin-top:20px}
+article+article{border-top:1px solid var(--line);padding-top:38px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--text);border-radius:8px;box-shadow:0 1px 0 #22332b17,0 8px 36px #2a312609}
+video::cue{background-color:rgba(10,26,25,.94);font-family:-apple-system,Arial,"PingFang SC",sans-serif}
+figcaption{margin-top:13px;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);line-height:1.3}
+figcaption a{color:var(--blue);text-decoration:none}
+figcaption a:hover{text-decoration:underline}
+.more{gap:18px;font-weight:550}
+aside{padding:2px 0 18px}
+.kicker{justify-content:flex-start;gap:10px;font:500 13px/1.35 var(--mono);color:var(--red);text-transform:uppercase;letter-spacing:.065em}
+.kicker i{width:21px;height:1px;background:currentColor}
+h2{font:normal clamp(39px,4.35vw,68px)/1.06 Georgia,"Times New Roman","Songti SC",serif;letter-spacing:-.052em;margin:14px 0 14px}
+:lang(zh-CN) h2{font-size:clamp(35px,3.6vw,57px);letter-spacing:.01em;font-weight:650}
+:lang(zh-CN) h1{letter-spacing:0}
+aside p{font-size:16px;line-height:1.6;color:var(--blue);max-width:30em}
+.cues{margin:19px 0 21px;display:grid;gap:0}
+.time{font-size:15px;padding:10px 1px;border-top:1px solid var(--line);line-height:1.38;gap:14px;text-align:left}
+.time:last-child{border-bottom:1px solid var(--line)}
+.time span{flex:1}
+.time b{font:500 13px var(--mono);color:var(--soft)}
+.time i{font-style:normal;font-size:13px}
+.time:hover,.time[aria-current=true],.time[aria-current=true] b{color:var(--red)}
+.time[aria-current=true] span{font-weight:620}
+.actions{justify-content:flex-start;gap:12px 18px;flex-wrap:wrap}
+.cta{display:inline-block;padding:11px 20px 12px;background:var(--text);color:white;text-decoration:none;font-size:15px;font-weight:560;line-height:1.4;border-radius:7px}
+.cta:hover{background:var(--green)}
+details{border-top:1px solid var(--line);padding:21px 0;color:var(--blue)}
+summary{font-weight:620;cursor:pointer;width:fit-content}
+details p{max-width:64em;padding:14px 0 5px;line-height:1.72;font-size:15px}
+.offer{border-top:1px solid var(--line);padding:31px 0}
+.offer b{font-weight:610;font-size:22px;letter-spacing:-.02em}
+.offer p{font-size:14px;color:var(--soft);margin-top:5px}
+.offer .cta{flex:none}
+footer{border-top:1px solid var(--line);padding:22px 0 39px;color:var(--soft);flex-wrap:wrap}
+@media(max-width:1090px){article{grid-template-columns:minmax(0,1.85fr) minmax(266px,1fr)}.intro{padding-bottom:17px}aside{padding:0 0 11px}aside p{font-size:15px}.time{font-size:14px;padding:8px 0}h2{font-size:41px}.cues{margin:13px 0 16px}}
+@media(max-width:865px){body{width:91%}header{height:59px}.intro{display:block;padding:21px 0}.intro p{margin-top:6px}article{grid-template-columns:1fr;gap:23px;padding-bottom:24px}article+article{padding-top:29px}h2{font-size:36px;margin:9px 0 10px}aside p{max-width:none}.cues{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.time{flex-wrap:wrap;gap:6px 9px;justify-content:flex-start}.time span{display:block;flex:1 1 100%;order:3}.time:last-child{border-bottom:none}.actions{margin-top:8px}.brand{font-size:20px}.brand svg{width:26px}.offer{align-items:flex-start;flex-direction:column;gap:15px}.offer b{font-size:20px}}
+@media(max-width:520px){.brand{font-size:17px;gap:7px}header{gap:8px}nav{gap:14px;font-size:13px}.intro p{font-size:14px}figcaption{margin-top:12px;gap:9px}figure{margin:0 -1vw}video{border-radius:6px}.more{gap:14px}footer{font-size:13px}.cues{gap:10px}.time{font-size:13px;align-content:start}.time b{font-size:12.5px}.time i{font-size:11px}.time span{line-height:1.48}aside p{font-size:15px}h2{font-size:35px}.kicker{font-size:12px}}
+@media(max-width:375px){.brand svg{display:none}header nav a:first-child{display:none}nav{gap:17px}figcaption{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://github.com/Vanilla99/cut"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#123b32"/><path d="M5 8h7l6 13 7-13h7L20 29h-5Z" fill="#fff9eb"/></svg>Vanilla99</a>
+<nav><a href="#frame">01</a><a href="#names">02</a><a href="#project" data-cn="项目咨询">Inquiries</a><button type="button" id="lang" data-cn="English">中文</button></nav>
+</header>
+<main>
+<div class="row intro"><h1 data-cn="用两支短片讲清两个功能">Two software demos</h1><p data-cn="实机界面、原创动效和双语字幕。看完可以打开工具自己试。" >See the edit, then try it in the working app.</p></div>
+<article id="frame">
+<figure>
+<video id="filmA" preload="metadata" playsinline controls poster="frame.jpg" src="frame.mp4" aria-label="Frame Check demo, English">
+<track kind="captions" src="frame.en.vtt" srclang="en" label="English" default>
+<track kind="subtitles" src="frame.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><span data-cn="00:36 · 英语旁白 · 1080p">00:36 · English voice · 1080p</span><div class="more"><a href="frame.mp4" download="Frame-Check.mp4" data-cn="无字幕 MP4 ↓">Clean MP4 ↓</a><a id="srtA" href="frame.en.srt" download data-cn="中文字幕 SRT ↓">English SRT ↓</a></div></figcaption>
+</figure>
+<aside>
+<div class="kicker">01 <i></i><span data-cn="画面比例">Aspect ratios</span></div>
+<h2 data-cn="演出几点开始？">Frame Check</h2>
+<p data-cn="海报铺满大屏，开场时间却不见了。用同一帧对比两种播放方式，再把结果交给控台。">A cinema poster fits the wall, but the showtime disappears. Compare two playback modes on the same frame and send the result to the operator.</p>
+<div class="cues">
+<button class="time" data-time="0"><b>00:00</b><span data-cn="消失的时间">The missing time</span><i>▶</i></button>
+<button class="time" data-time="12.1"><b>00:12</b><span data-cn="输入屏幕尺寸">Set the wall size</span><i>▶</i></button>
+<button class="time" data-time="22.99"><b>00:23</b><span data-cn="看哪里被裁">See the crop</span><i>▶</i></button>
+</div>
+<div class="actions"><a id="tryA" class="cta" href="../frame/?lang=en" data-cn="用自己的视频试试 ↗">Try Frame Check ↗</a></div>
+</aside>
+</article>
+<article id="names">
+<figure>
+<video id="filmB" preload="metadata" controls playsinline poster="names.jpg" src="names.mp4" aria-label="Two identical names, Mandarin">
+<track kind="subtitles" src="names.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption><span data-cn="00:40 · 中文旁白 · 内嵌中文字幕">00:40 · Mandarin voice · Chinese captions</span><div class="more"><a href="names.mp4" download="Two-names.mp4" data-cn="成片 MP4 ↓">MP4 ↓</a><a id="srtB" href="names.en.srt" download data-cn="中文字幕 SRT ↓">English SRT ↓</a></div></figcaption>
+</figure>
+<aside>
+<div class="kicker">02 <i></i><span data-cn="表格配照片">Photo matching</span></div>
+<h2 data-cn="两个程远">Same name, twice</h2>
+<p data-cn="20 位获奖者，有两个程远。把照片文件名留在名单里，换个顺序选图，也能各自对上奖项。">Two of the 20 winners are called Cheng Yuan. A filename column keeps the translator and the sound engineer matched to their portraits, even when the photos arrive out of order.</p>
+<div class="cues">
+<button class="time" data-time="0"><b>00:00</b><span data-cn="同名获奖者">Meet both winners</span><i>▶</i></button>
+<button class="time" data-time="10.22"><b>00:10</b><span data-cn="照片名这一列">Name the files</span><i>▶</i></button>
+<button class="time" data-time="20.3"><b>00:20</b><span data-cn="核对配图">Review the match</span><i>▶</i></button>
+</div>
+<div class="actions"><a class="cta" href="../awards/" data-cn="打开「上场」练习 ↗">Open the editor in Chinese ↗</a></div>
+</aside>
+</article>
+<details>
+<summary data-cn="制作与素材说明">Production and credits</summary>
+<p data-cn="两支都是 Vanilla99 独立演示。产品设计、代码、脚本、剪辑和动态图解由 Codex 辅助完成。界面来自两件工具的真实操作。用 html-to-image 导出画面，按实际控件位置重绘指针，使用 Canvas 动效和 FFmpeg 合成。英语和中文旁白用本机 Qwen3-TTS 的预设音色生成，配乐由 Sound 生成，虚构活动插画和示例肖像由 ImageGen 生成。">Both are independent projects by Vanilla99. Codex assisted with product design, development, writing, animation and editing. The films use interface stills exported from the apps with html-to-image, cursor paths reconstructed from control positions, Canvas graphics and FFmpeg. Narration uses stock Qwen3-TTS voices. Sound generated the original scores. ImageGen supplied the fictional event illustration and portraits.</p>
+</details>
+<div id="project" class="row offer">
+<div><b data-cn="想让观众看懂哪个操作？">Which step trips up your users?</b><p data-cn="可公开留言说明功能、受众和目标片长。请勿粘贴私密链接、素材和个人信息。">Describe one feature, the audience and a target length. GitHub is public, so leave out personal details and private links.</p></div>
+<a class="cta" href="https://github.com/Vanilla99/cut/issues/new?title=Product%20video%20inquiry" data-cn="咨询产品演示 ↗">Ask about a video ↗</a>
+</div>
+</main>
+<footer><a href="../reels/" data-cn="商业竖屏短片 ↗">Product shorts ↗</a><a href="../homes/" data-cn="房产实拍剪辑 ↗">Property edits ↗</a><a href="../screen/" data-cn="大屏测试图 ↗">LED test pattern ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const players=[...document.querySelectorAll('video')]
+const wordPairs=Array.from(document.querySelectorAll('[data-cn]')).map(n=>[n,n.textContent])
+const query=new URLSearchParams(location.search)
+let zh=query.get('lang')==='zh'||(!query.has('lang')&&/^zh/.test(navigator.language))
+function switchDisplay(){
+ document.documentElement.lang=zh?'zh-CN':'en'
+ document.title=zh?'两支软件演示 · Vanilla99':'Two product films · Vanilla99'
+ for(const [node,value] of wordPairs)node.textContent=zh?node.dataset.cn:value
+ const lang=zh?'zh':'en'
+ $('srtA').href='frame.'+lang+'.srt'
+ $('srtB').href='names.'+lang+'.srt'
+ $('tryA').href='../frame/?lang='+lang
+ for(const player of players)for(const track of player.textTracks)track.mode=track.language===lang?'showing':'disabled'
+}
+$('lang').onclick=()=>{zh=!zh;switchDisplay()}
+for(const v of players){
+ v.addEventListener('play',()=>players.forEach(p=>{if(v!==p)p.pause()}))
+ const btns=Array.from(v.closest('article').querySelectorAll('[data-time]'))
+ const update=()=>{
+  for(const [i,b] of btns.entries()){
+    const active=v.currentTime>=Number(b.dataset.time)&&v.currentTime<Number(btns[i+1]?.dataset.time??Infinity)
+    b.setAttribute('aria-current',String(active))
+  }
+ }
+ for(const btn of btns)btn.onclick=()=>{
+  v.currentTime=Number(btn.dataset.time)
+  v.play().catch(()=>{if(v.error)v.insertAdjacentHTML('afterend','<p>Playback unavailable. Open the MP4 link below.</p>')})
+  const box=v.getBoundingClientRect()
+  if(box.top<0||box.bottom>innerHeight)v.scrollIntoView({block:'center'})
+ }
+ v.addEventListener('timeupdate',update)
+}
+switchDisplay()
+</script>
+</body></html>

@@ -19,3 +19,5 @@
 [大屏测试图](https://vanilla99.github.io/cut/screen/)按场地方给的像素制作 PNG，在桌面和手机上预估 16∶9 影片的黑边或裁切量。可下载到本机离线使用。
 
 [Frame Check](https://vanilla99.github.io/cut/frame/?lang=en) shows what happens to a poster or video frame on a different screen. Load a local image or clip, enter the active wall resolution and save a PNG comparing Fit and Fill. Media stays in the browser. The example is an imaginary event illustrated with ImageGen. [中文界面](https://vanilla99.github.io/cut/frame/?lang=zh)
+
+[Two working product demos](https://vanilla99.github.io/cut/demos/?lang=en) · Frame Check and a spreadsheet-based award editor. English and Mandarin narration with captions in both languages. [中英双语产品演示](https://vanilla99.github.io/cut/demos/?lang=zh)
