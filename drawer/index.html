@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e5">
+<meta name="referrer" content="no-referrer">
+<title>开口比抽屉宽 4 厘米，怎么还会卡？ · 住进图纸</title>
+<meta name="description" content="34 秒三维拆解，换一个抽屉位置试试。双扇移门衣柜的抽屉宽 54 厘米、开口 58 厘米，却卡住了。可在浏览器里替换成自己的尺寸。">
+<meta property="og:image" content="https://vanilla99.github.io/cut/drawer/desk.jpg">
+<link rel="alternate" hreflang="zh-CN" href="https://vanilla99.github.io/cut/drawer/">
+<link rel="alternate" hreflang="en" href="https://vanilla99.github.io/cut/drawer/?lang=en">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123c33;--rust:#9e371b;--bg:#f8f3e9;--rule:#bdc7b7;--faded:#39564c;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}
+body,h1,h2,p,figure,ul{margin:0}
+a,button,input{font:inherit;color:inherit;text-underline-offset:.28em;cursor:pointer}
+button{padding:0;border:0;background:none}
+:focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+a:hover,button:hover{color:var(--rust)}
+header,main,footer{width:min(calc(100% - 8vw),1140px);margin:auto}
+header,.nav,.logo,.top,.nav button,.params,.label,.cols,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{height:83px;border-bottom:1px solid var(--rule)}
+header a,a.logo{text-decoration:none}
+.logo{font-weight:680;letter-spacing:.06em;gap:.66em}
+.logo svg{width:39px}
+.nav{gap:25px;font-size:.91rem}
+.lang{font-weight:650;border-bottom:1px solid}
+.hero{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) min(34vw,385px);gap:0 clamp(30px,7vw,100px);grid-template-areas:"intro film" "expt film";padding:clamp(28px,4vw,53px) 0 62px}
+section.intro{grid-area:intro;align-self:end}
+.kicker{letter-spacing:.13em;color:var(--rust);font-size:.81rem;font-weight:675;margin-bottom:18px}
+h1{font-weight:670;font-size:clamp(32px,4.6vw,59px);line-height:1.22;letter-spacing:-.03em;text-wrap:balance}
+.lede{max-width:35em;color:var(--faded);font-size:clamp(16px,1.64vw,19px);margin:23px 0 18px}
+.cta{display:inline-block;color:var(--bg);background:var(--ink);font-size:1rem;line-height:1.4;padding:13px 21px;border-radius:5px;text-decoration:none;font-weight:600}
+.cta:hover{background:var(--rust);color:white}
+figure{grid-area:film;min-width:0;place-self:center;width:100%}
+video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#102b24;border-radius:8px;box-shadow:0 14px 38px #163a2c14,0 0 0 1px #153c2f28}
+figcaption{font-size:.8rem;line-height:1.45;margin-top:12px;color:var(--faded)}
+.expt{grid-area:expt;align-self:start;border-top:1px solid var(--rule);padding-top:24px;margin-top:30px}
+h2{font-size:clamp(22px,2.18vw,30px);line-height:1.24;margin:0 0 12px;letter-spacing:-.02em}
+.top h2{margin-bottom:0;font-size:1.28rem}
+.top output{font-size:1.2rem;font-weight:700;line-height:1.45;color:var(--rust)}
+.top output.ok{color:#116346}
+.diagram{position:relative;margin:26px 2% 16px 0;font-size:.88rem}
+.diagram span{display:block}
+.limit{border-right:2px dashed #785f47;width:90.625%;height:106%;position:absolute;top:0;pointer-events:none}
+.line{width:90.625%;border-top:5px solid #182b24;font-weight:620;padding-top:6px;margin-bottom:12px}
+.move{background:#b95230;color:#fff;height:43px;text-align:center;line-height:43px;width:84.375%;margin-left:9.375%;font-weight:580}
+.move.clear{background:#11664f}.move.flush{background:#816120}
+.measure{border-bottom:1px solid #a1b5a5;display:flex;justify-content:space-between}
+.label{font-size:.94rem}
+input[type=range]{height:34px;width:100%;accent-color:var(--ink);padding:0;margin:3px 0 0;display:block}
+.adjust{cursor:pointer;text-decoration:underline;font-size:.89rem}
+.cues{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);border-top:1px solid var(--rule);margin:0 0 46px}
+.cues button{text-align:left;display:flex;padding:17px 8px 17px 0;gap:.85em;align-items:baseline;line-height:1.36}
+.cues time{color:var(--rust);font:600 .82rem/1 monospace}
+.cues button[aria-current=true]{box-shadow:0 -3px 0 var(--rust);font-weight:650;color:var(--rust)}
+.cols{align-items:flex-start;gap:clamp(32px,6vw,100px);padding-bottom:52px}
+.cols section{flex:1}
+.cols p{color:var(--faded);margin-bottom:16px}
+details{padding:0 0 44px;color:var(--faded);max-width:720px}summary{cursor:pointer}details p{margin-top:14px}footer{border-top:1px solid var(--rule);font-size:.87rem;color:var(--faded);padding:23px 0 38px}
+:lang(en) h1{font-size:clamp(35px,4.35vw,51px);letter-spacing:-.04em;line-height:1.12}
+:lang(en) video{aspect-ratio:16/9}
+:lang(en) .hero{grid-template-columns:minmax(340px,1fr) 56%;gap:0 4%;padding-bottom:44px;grid-template-areas:"intro film" "expt expt"}
+:lang(en) .expt{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px 8%;align-items:center}
+:lang(en) .diagram{grid-column:2;grid-row:1/3;margin:0 2% 10px 0}
+:lang(en) .top{align-items:baseline}
+:lang(en) .top h2,:lang(en) .top output{font-size:1.12rem}
+:lang(en) .lede{line-height:1.55}
+@media(max-width:890px){
+ .hero,:lang(en) .hero{gap:0 5vw;grid-template-columns:1fr min(39vw,315px);grid-template-areas:"intro film" "expt expt";padding:33px 0}
+ section.intro{align-self:center}
+ :lang(en) .hero{grid-template-areas:"intro" "film" "expt";grid-template-columns:1fr}
+ :lang(en) figure{margin-top:30px}
+ :lang(en) .expt{display:block}
+ :lang(en) .diagram{margin:25px 1% 15px 0}
+ .cues{grid-template-columns:1fr 1fr;gap:0 12px}
+ .cues button{padding:14px 0}
+}
+@media(max-width:650px){
+ header,main,footer{width:calc(100% - 36px)}
+ .hero{grid-template-areas:"intro" "film" "expt";grid-template-columns:1fr;padding-top:25px}
+ header{height:61px}.logo{font-size:.91rem;gap:.56em}.logo svg{width:30px}.nav{gap:15px}.nav a:first-child{display:none}
+ h1{font-size:clamp(32px,8vw,44px)}
+ .kicker{font-size:12px;margin-bottom:13px}
+ .lede{margin:14px 0 16px}
+ .cta{font-size:.96rem;padding:11px 16px}
+ figure{width:min(87%,319px);margin:24px auto 0}
+ :lang(en) figure{width:100%}
+ .top h2,.top output{font-size:1.06rem}
+ .cues{margin-bottom:33px}
+ .cues button{font-size:.91rem;gap:.46em}.cues time{font-size:12px}
+ .cols{flex-direction:column;gap:33px;padding-bottom:33px}
+ footer{flex-wrap:wrap;gap:10px}
+ :lang(en) .cues button{flex-direction:column;gap:.4em}
+ :lang(en) .top{align-items:flex-start}
+ :lang(en) .nav{gap:4px}
+ :lang(en) .logo{font-size:13px}
+}
+</style></head>
+<body>
+<header>
+<a class="logo" href="https://vanilla99.github.io/cut/home.html"><svg viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 12h42"/><circle cx="16" cy="12" r="10"/></svg><span data-en="FIELD NOTES">住进图纸</span></a>
+<nav class="nav"><a href="../try.html#slide" data-en="Calculator (中文)">移门计算器</a><a href="?lang=en" class="lang" id="locale" data-en="中文">English</a></nav>
+</header>
+<main>
+<div class="hero">
+<section class="intro">
+<p class="kicker" data-en="FURNITURE STUDY　 /　 02">卧室尺寸实验　 /　 02</p>
+<h1><span data-en="A drawer 4 cm narrower">开口比抽屉宽 4 厘米，</span><br><span data-en="than the opening.">为什么还卡住了？</span><span data-en=" Why does it catch?"></span></h1>
+<p class="lede" data-en="Look at the far edge. A 54 cm drawer starting 6 cm from the left ends at 60 cm. That puts 2 cm of the drawer behind the sliding door.">从柜口左边量，宽 54 厘米的抽屉，从第 6 厘米才开始。加起来，右端到了 60 厘米。移门推到底只让出 58 厘米，正好压住了最后 2 厘米。</p>
+<a class="cta" id="try" href="../try.html#slide" data-en="Move the drawer ↓">输入自己家的尺寸 ↗</a>
+</section>
+<figure id="show">
+<video playsinline controls preload="metadata" aria-label="双扇移门与抽屉三维动画" poster="vertical.jpg" id="movie"></video>
+<figcaption data-en="34 sec　 /　 Reframed for widescreen. Music and rail sounds.">34 秒　 /　 中文配音。切换 English 看横屏拆解。</figcaption>
+</figure>
+<section class="expt" id="adjust">
+<div class="top"><h2 data-en="Try a different offset">把整组抽屉挪一挪</h2><output id="answer" for="offset" aria-live="polite">被挡住 2 厘米</output></div>
+<div class="diagram" aria-hidden="true">
+<span class="line" data-en="Opening　0 – 58 cm">开口　0 — 58 厘米</span>
+<span class="move" id="face">抽屉　6 — 60 厘米</span>
+<span class="limit"></span>
+</div>
+<div class="paramsBox">
+<div class="label"><label for="offset"><span data-en="Left offset">左边距</span>　<b id="aValue">6 cm</b></label><button class="adjust" id="reset" type="button" data-en="Try 2 cm">试试留 2 厘米</button></div>
+<input id="offset" type="range" min="0" max="10" step=".1" value="6">
+</div>
+</section>
+</div>
+<nav class="cues" id="cuts" aria-label="章节">
+<button data-sec="0"><time>00:00</time><span data-en="The sticking point">门推到头</span></button>
+<button data-sec="9.29"><time>00:09</time><span data-en="Measure both edges">找抽屉左边</span></button>
+<button data-sec="16.43"><time>00:16</time><span data-en="Look from above">俯视看遮挡</span></button>
+<button data-sec="20.44"><time>00:20</time><span data-en="Shift and retest">左移再试</span></button>
+</nav>
+<div class="cols">
+<section>
+<h2 data-en="Before you order">定柜子前怎么量？</h2>
+<p data-en="Measure the clear opening, drawer front and offset from the inside edge of the cabinet. This example assumes two equal sliding doors. Check the handles, runners and clearance to the bed on site.">从柜口内侧量内宽、抽面左边距、抽面宽。两扇门叠到一侧，再量净开口。这里按双轨等宽移门演示。面板避开门边后，还要现场复核把手、滑轨和拉到床边的距离。</p>
+<a href="../try.html#slide" data-en="Change all four dimensions (中文) ↗">试另一组尺寸，或换开门方向 ↗</a>
+</section>
+<section>
+<h2 data-en="Inside the model">想看另一种摆法？</h2>
+<p data-en="The drawer unit and doors move independently in a purpose-built Blender scene. The diagram tracks the same dimensions as the model. This is a concept study, not a construction drawing. Please keep personal details out of public questions.">三维试摆可以先检查最容易卡住的地方。如果你也有两种摆法想比较，点下方视频的作者头像，私信说柜型、尺寸和你最想看的一步就够了。无需发送详细地址或完整户型图。</p>
+<a href="https://www.bilibili.com/video/BV1Ea25z6Esn/" id="contact" data-en="Ask a geometry question on GitHub ↗">在 B 站看卧室第一集 ↗</a>
+</section>
+</div>
+<details>
+<summary data-en="Production notes and captions">制作说明与字幕</summary>
+<p data-en="Independent demonstration by Vanilla99. The cabinet, joinery and cutaway were modeled and animated in Blender. The overlay and effects are generated with code. AI assisted the production, including Mandarin narration by Qwen3-TTS and an original theme generated with Sound. Both formats run at 24 fps.">Vanilla99 自主示例。衣柜、抽屉与剖视结构使用 Blender 建模和渲染，尺寸图与滑轨声由代码制作，剪辑用 FFmpeg。AI 辅助制作，普通话来自本地 Qwen3-TTS，配乐由 Sound 生成。成片每秒 24 帧，三维模型只做演示。</p>
+<p><a href="drawer.zh.srt" download>中文字幕 SRT ↓</a>　<a href="drawer.en.srt" download>English SRT ↓</a></p>
+</details>
+</main>
+<footer><span>Vanilla99　/　Blender + FFmpeg</span><a href="https://vanilla99.github.io/cut/home.html" data-en="Watch the first room study ↗">上一集　柜门打开，床边还能站人吗？</a></footer>
+<script>
+const $=id=>document.getElementById(id),player=$('movie'),range=$('offset')
+const en=new URLSearchParams(location.search).get('lang')==='en'
+const tr=(cn,eng)=>en?eng:cn
+if(en){
+ document.documentElement.lang='en'
+ document.title='Why a narrow drawer catches on a sliding door · Field Notes'
+ for(const node of document.querySelectorAll('[data-en]'))node.textContent=node.dataset.en
+ $('locale').href='?lang=zh'
+ $('contact').href='https://github.com/Vanilla99/cut/issues/new?title=Sliding+door+geometry'
+ $('try').href='#adjust'
+ $('cuts').setAttribute('aria-label','Chapters')
+ player.setAttribute('aria-label','Sliding door cutaway and drawer clearance')
+ player.poster='desk.jpg'
+}
+for(const lang of ['zh','en']){
+ const track=document.createElement('track')
+ track.kind='subtitles';track.label=lang==='en'?'English':'中文';track.srclang=lang
+ track.src='drawer.'+lang+'.vtt';player.append(track)
+}
+player.src=en?'studio.mp4':'drawer.mp4'
+const jumps=[...document.querySelectorAll('[data-sec]')]
+function chapter(){
+ const i=jumps.findLastIndex(el=>+el.dataset.sec<=player.currentTime+.01)
+ for(const [j,el] of jumps.entries())el.setAttribute('aria-current',String(i===j))
+}
+for(const b of jumps)b.addEventListener('click',()=>{
+ player.currentTime=+b.dataset.sec
+ player.play().catch(()=>player.focus())
+ player.scrollIntoView({block:'center',behavior:'instant'})
+})
+player.addEventListener('timeupdate',chapter)
+chapter()
+function adjust(){
+ const start=Math.round(+range.value*10),end=start+540,spare=580-end
+ $('aValue').textContent=start/10+' cm'
+ $('face').style.marginLeft=100*start/640+'%'
+ $('face').textContent=tr('抽屉　','Drawer　')+start/10+' – '+end/10+tr(' 厘米',' cm')
+ $('face').classList.toggle('clear',spare>0)
+ $('face').classList.toggle('flush',spare===0)
+ $('answer').classList.toggle('ok',spare>0)
+ $('answer').textContent=spare>0?tr('还剩 '+spare/10+' 厘米',spare/10+' cm clear'):spare===0?tr('贴边，没余量','Edges meet'):tr('被挡住 '+(-spare/10)+' 厘米',(-spare/10)+' cm blocked')
+ range.setAttribute('aria-valuetext',start/10+tr(' 厘米',' cm'))
+ $('reset').textContent=start===20?tr('还原 6 厘米','Reset to 6 cm'):tr('试试留 2 厘米','Try 2 cm')
+}
+range.oninput=adjust
+$('reset').onclick=()=>{range.value=+range.value===2?6:2;adjust()}
+adjust()
+</script></body></html>

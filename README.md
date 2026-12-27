@@ -2,7 +2,9 @@
 
 [从肯尼亚旅行片开始看](https://vanilla99.github.io/cut/)　·　[从卧室开门实验开始看](https://vanilla99.github.io/cut/home.html)
 
-两个自主制作的竖屏短片。点时间即可看相应片段，每条短片的资料来源、授权、AI 辅助环节和分工都在作品下面。
+点击各片时间点查看片段。作品下方附资料来源、授权和 AI 辅助环节。
+
+[抽屉明明更窄，怎么还卡住了？](https://vanilla99.github.io/cut/drawer/) 拖动左边距，看看门边是挡住 2 厘米还是空出 2 厘米。[Watch the horizontal cut in English](https://vanilla99.github.io/cut/drawer/?lang=en)
 
 旅行片用了公开授权的实拍视频和照片，并按竖屏的构图做了剪裁、缩放、选段和图文编排。保留原作者署名和许可，完整清单见[旅行片制作说明](https://vanilla99.github.io/cut/#kenya)。片中提问用于演示选题和收尾，不承接出游预订。
 
@@ -21,5 +23,7 @@
 [Frame Check](https://vanilla99.github.io/cut/frame/?lang=en) shows what happens to a poster or video frame on a different screen. Load a local image or clip, enter the active wall resolution and save a PNG comparing Fit and Fill. Media stays in the browser. The example is an imaginary event illustrated with ImageGen. [中文界面](https://vanilla99.github.io/cut/frame/?lang=zh)
 
 [Two working product demos](https://vanilla99.github.io/cut/demos/?lang=en) · Frame Check and a spreadsheet-based award editor. English and Mandarin narration with captions in both languages. [中英双语产品演示](https://vanilla99.github.io/cut/demos/?lang=zh)
+
+[字幕之后 · 28 秒颁奖短片](https://vanilla99.github.io/cut/wide/) 在第 18.5 秒比较 3∶1 原片和单独编排的 16∶9 版本。画面中的人物和活动均为虚构，使用了 ImageGen 肖像和 Sound 配乐。[Compare both formats](https://vanilla99.github.io/cut/wide/?lang=en)
 
 [四个人换到普通投影，还剩几个？](https://vanilla99.github.io/cut/frame/?lang=zh&sample=credits) 用第 18.5 秒的合影测试 3∶1 原片的两种缩放方式。两侧各裁 660 像素，或上下各加 220 像素黑边。[English example](https://vanilla99.github.io/cut/frame/?lang=en&sample=credits)

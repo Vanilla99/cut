@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e7"><meta name="description" content="两种柜门，两种量法。在俯视图试开平开门，在正面图推开移门，看床边空隙与抽面遮挡。">
-<title>床边还能站人吗？ · 住进图纸</title>
+<title>平开柜门和移门衣柜尺寸计算器 · 住进图纸</title>
 <style>
 :root{--ink:#183b33;--soft:#586b64;--orange:#a83e1b;--line:#c8c8b8;--ground:#f5f1e7}
 *{box-sizing:border-box}
@@ -102,7 +102,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><path d="M0 11h37" stroke="#183b33" stroke-width="2"/><circle cx="14" cy="11" r="9" fill="none" stroke="#183b33" stroke-width="2"/></svg>住进图纸</div><a href="https://vanilla99.github.io/cut/home.html">看 33 秒三维演示 ↗</a></header>
+<header><div class="brand"><svg width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><path d="M0 11h37" stroke="#183b33" stroke-width="2"/><circle cx="14" cy="11" r="9" fill="none" stroke="#183b33" stroke-width="2"/></svg>住进图纸</div><a id="seeClip" href="https://vanilla99.github.io/cut/home.html">看三维演示 ↗</a></header>
 <div class="types" role="tablist" aria-label="选择门型"><button role="tab" aria-selected="true" aria-controls="swing" id="swingTab">平开门<span>看床边还剩多少</span></button><button role="tab" aria-selected="false" aria-controls="sliding" id="slideTab">双扇移门<span>看抽屉会不会被挡</span></button></div><div id="swing" role="tabpanel" aria-labelledby="swingTab"><main>
 <section class="summary">
 <p class="kicker">卧室尺寸实验　01</p>
@@ -404,6 +404,8 @@ function selectType(){
  $('swing').hidden=sliding;$('sliding').hidden=!sliding
  for(const [key,active]of [['swingTab',!sliding],['slideTab',sliding]])set(key,'aria-selected',String(active))
  document.title=sliding?'移门会挡住抽屉吗？ · 住进图纸':'柜门打开，床边还剩多少？ · 住进图纸'
+ $('seeClip').href='https://vanilla99.github.io/cut/'+(sliding?'drawer/':'home.html')
+ $('seeClip').textContent=sliding?'看移门三维演示 ↗':'看平开门三维演示 ↗'
  if(sliding)calcGap();else update()
 }
 for(const id of ['swingTab','slideTab'])$(id).onkeydown=e=>{
