@@ -51,7 +51,7 @@ aside{background:var(--panel);padding:0 21px;min-width:0}
 .imports .btn,.mobileTools .btn{font-size:13px;flex:auto;gap:6px;padding:0 9px}
 .imports .btn:first-child,.mobileTools .btn:first-child{color:var(--red);background:#fffcfa;border-color:#dabcb3}
 .imports .btn:first-child:hover{background:var(--tint)}
-#list{margin:14px -9px 0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:290px;height:0;flex:1;scrollbar-width:thin}
+#list{contain:size;margin:14px -9px 0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:290px;height:0;flex:1;scrollbar-width:thin}
 .person{justify-content:flex-start;text-align:left;gap:10px;padding:9px 10px;flex:none;width:100%;border-radius:8px;position:relative;min-height:57px}
 .person canvas,.person .placeholder{display:grid;place-items:center;width:34px;height:40px;border-radius:5px;background:var(--soft);color:#766d62;flex:none}
 .person .number{color:#928b83;min-width:17px;font:12px ui-monospace,Menlo,monospace}
@@ -235,6 +235,20 @@ progress{width:100%;accent-color:var(--red)}
 #question{resize:none;line-height:1.6}
 
 .practice a{color:var(--ink);text-underline-offset:3px}
+@media(min-width:871px){
+ .studio #screen:not(:fullscreen):not(.projection){align-self:center;width:100%;max-width:min(1280px,max(540px,calc((100svh - 428px)*16/9)))}
+}
+@media(min-width:871px) and (max-height:810px){
+ .mast{height:58px}
+ .lineup{min-height:48px}
+ .studio #screen:not(:fullscreen):not(.projection){max-width:max(440px,calc((100svh - 324px)*16/9))}
+ .timeline{margin:9px 0 2px}
+ .toolbar{min-height:44px}
+ .options{margin:10px 0 0;padding-top:10px}
+ .stageFooter{min-height:42px}
+ footer{min-height:36px;padding-block:0}
+ .tabs{height:49px}
+}
 </style>
 </head>
 <body>
