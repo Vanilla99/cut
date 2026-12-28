@@ -115,6 +115,45 @@ header{padding:11px 0}.signature{gap:5px;font-size:16px}.signature svg{width:25p
 @media(max-width:370px){table{font-size:11.5px}.tabs button{font-size:13px}.choice button{font-size:14px;gap:8px}.imageInfo{line-height:1.42}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 @media print{header,.tabs,.compass,#play,button,.invite,footer,.download{display:none!important}body{width:99%}#numbers,.foot{break-inside:avoid}.figure{max-width:72%}}
+#wardrobe{display:grid;grid-template-areas:"cab title" "cab plan";grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:21px clamp(32px,6vw,83px);border-bottom:1px solid var(--ink);padding:clamp(24px,4vw,45px) 0;scroll-margin-top:8px}
+#wardrobe h2{margin:10px 0 14px}
+#wardrobe p{font-size:1rem;line-height:1.55}
+.cupTitle{grid-area:title}
+.cabview{grid-area:cab;max-width:100%;width:100%;align-self:start}
+.flip,.bays{display:flex}
+.flip{width:100%;border-block:1px solid var(--ink);margin-bottom:8px}
+.flip button,.bays button{display:inline-flex;flex:1;align-items:center;justify-content:center;min-height:46px;font-size:.95rem}
+.flip button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.bays{gap:10px;margin-top:17px}
+.bays button{gap:9px;border:1px solid var(--line);border-bottom:2px solid var(--line)}
+.bays button[aria-pressed=true],.bays button:hover{border-color:var(--ink)}
+.bays b{font:600 15px var(--mono)}
+.bays i{display:block;width:13px;height:13px;border-radius:25%}
+.bays [data-bay=books] i{background:#d88a53}
+.bays [data-bay=hang] i{background:#549385}
+.cupSheet{display:flex;height:clamp(440px,51vw,612px);align-items:center;justify-content:center;background:#eeeae1}
+.cupSheet svg{height:96%;width:100%}
+.cupSheet img{width:100%;height:100%;object-fit:cover}
+#wardrobe figcaption{font-size:.9rem;color:var(--soft);line-height:1.35}
+.cabview figcaption{margin-top:8px}
+.cupPlan{grid-area:plan;align-self:start;padding-top:18px;border-top:1px solid var(--line)}
+.cupPlan svg{display:block;width:min(100%,410px);margin:13px auto 9px}
+.cupPlan a{display:inline-block;margin-top:15px;font-weight:600}
+#wardrobe .asideNote{font-size:.9rem;margin-top:12px;color:var(--soft)}
+.bay-art .hang{fill:#b7d5cb}
+.bay-art .books{fill:#efc6a1}
+.bay-art .panel{fill:#fff8e9;stroke:#504335;stroke-width:5}
+.bay-art .tube{fill:#945435;stroke:#6e3926;stroke-width:4}
+.cut-line{stroke-width:6;stroke:#bc572d;fill:none;stroke-dasharray:24 14}
+.m-line path{stroke:#415b55;stroke-width:5}
+.m-line text{fill:var(--ink);font:600 73px var(--mono);text-anchor:middle}
+#wardrobe[data-focus=books] .books{fill:#e6955e}
+#wardrobe[data-focus=hang] .hang{fill:#68ad9d}
+#wardrobe[data-focus=books] .hang,#wardrobe[data-focus=hang] .books{opacity:.13}
+@media(max-width:880px){#wardrobe{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px}.bays button{font-size:.89rem;gap:5px}.cupSheet{height:535px}.cupPlan svg{max-width:320px}}
+@media(max-width:720px){#wardrobe{grid-template-areas:"title" "cab" "plan";grid-template-columns:100%;gap:20px}.cupSheet{height:clamp(454px,137vw,568px)}.cupPlan svg{max-width:370px}#wardrobe h2{font-size:1.7rem}.cupSheet img{object-fit:contain;background:#d9d1c5}}
+@media print{#wardrobe{break-inside:avoid}.cupSheet{height:460px}.bays button{display:flex}.cupPlan a{display:none!important}}
+
 </style>
 <script>
 const zh=(new URL(location.href).searchParams.get('lang')||navigator.language).toLowerCase().startsWith('zh')
@@ -127,7 +166,7 @@ if(zh)document.title='还差七厘米 · 从卧室平面图到三维复量 · Va
 <header><a class="signature" href="https://vanilla99.github.io/">
 <svg viewBox="0 0 40 36" width="34" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m2 30 9-24h5l7 16 7-16h5l-9 24h-6l-7-16-5 16z"/></svg>
 Vanilla99</a>
-<nav><a href="#numbers"><span lang="en">Check the file</span><span lang="zh">看复量</span> ↓</a><button id="lang" type="button"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
+<nav><a href="#wardrobe"><span lang="en">Cabinet</span><span lang="zh">柜体图</span></a><a href="#numbers"><span lang="en">Check the file</span><span lang="zh">看复量</span> ↓</a><button id="lang" type="button"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
 </header>
 <main>
 <div class="lead">
@@ -185,6 +224,36 @@ Vanilla99</a>
 <div class="download"><a id="save" href="Window-desk.glb" download="Window-desk.glb">↓　<span lang="en">Sample model</span><span lang="zh">下载试摆模型</span>　·　653 KiB</a><small><span lang="en">B · metres · Y up</span><span lang="zh">B 方案 · 米 · Y 轴朝上</span></small></div>
 </div>
 </section>
+<section id="wardrobe" aria-labelledby="widthTitle">
+ <div class="cupTitle">
+   <div class="overline"><span lang="en">At the foot of the bed</span><span lang="zh">床尾的开放柜</span>　/　mm</div>
+   <h2 id="widthTitle"><span lang="en">Where did 54 mm go?</span><span lang="zh">一米的柜子，少了 54 毫米？</span></h2>
+   <p><span lang="en">The cabinet is 1,000 mm wide. Two sides and a divider each take 18 mm. That leaves 304 mm for books and 642 mm for hanging clothes.</span><span lang="zh">柜子外宽 1,000 毫米。两块侧板和一块隔板各占 18 毫米，剩下的净宽分给书格和挂衣区。</span></p>
+   <div class="bays" role="group" aria-label="304 / 642 mm">
+     <button data-bay="books" aria-pressed="false"><i></i><span lang="en">Books</span><span lang="zh">书格</span> <b>304</b></button>
+     <button data-bay="hang" aria-pressed="false"><i></i><span lang="en">Hanging</span><span lang="zh">挂衣</span> <b>642</b></button>
+   </div>
+ </div>
+ <figure class="cabview">
+  <div class="flip" role="group" aria-label="C">
+   <button type="button" data-cab="drawing" aria-pressed="true"><span lang="en">Front elevation</span><span lang="zh">正立面</span></button>
+   <button type="button" data-cab="photo" aria-pressed="false"><span lang="en">Furnished</span><span lang="zh">放上衣物</span></button>
+  </div>
+  <div class="cupSheet">
+    <svg id="cabDrawing" viewBox="-205 -180 1410 2570" aria-hidden="true"><g class="bay-art"><rect x="18" y="400" width="304" height="1702" class="books"/><rect x="340" y="400" width="642" height="1702" class="hang"/><rect x="0" y="2120" width="1000" height="80" class="panel"/><rect x="0" y="2102" width="1000" height="18" class="panel"/><rect x="982" y="18" width="18" height="2084" class="panel"/><rect x="0" y="18" width="18" height="2084" class="panel"/><rect x="0" y="0" width="1000" height="18" class="panel"/><rect x="322" y="18" width="18" height="2084" class="panel"/><rect x="340" y="382" width="642" height="18" class="panel"/><rect x="18" y="1762" width="304" height="18" class="panel"/><rect x="18" y="1432" width="304" height="18" class="panel"/><rect x="18" y="1102" width="304" height="18" class="panel"/><rect x="18" y="772" width="304" height="18" class="panel"/><rect x="18" y="382" width="304" height="18" class="panel"/><rect x="340" y="547" width="642" height="26" class="tube"/></g><g class="m-line"><path d="M18 -90H73.0 M267.0 -90H322 M18 -116v52 M322 -116v52"/><text x="170.0" y="-66">304</text></g><g class="m-line"><path d="M340 -90H564.0 M758.0 -90H982 M340 -116v52 M982 -116v52"/><text x="661.0" y="-66">642</text></g><g class="m-line"><path d="M0 2305H380.0 M620.0 2305H1000 M0 2279v52 M1000 2279v52"/><text x="500.0" y="2329">1000</text></g><g class="m-line" transform="rotate(-90)"><path d="M-2200 -125H-1220.0 M-980.0 -125H0 M-2200 -151v52 M0 -151v52"/><text x="-1100.0" y="-101">2200</text></g><g class="m-line" transform="rotate(-90)"><path d="M-2200 1130H-1500.0 M-1260.0 1130H-560 M-2200 1104v52 M-560 1104v52"/><text x="-1380.0" y="1154">1640</text></g><path class="cut-line" d="M-60 560H1170"/><circle cx="-37" cy="560" r="18" fill="#b34e2a"/></svg>
+    <img hidden id="cabPhoto" src="../shelf-1.webp" alt="" loading="lazy" width="1248" height="1404">
+  </div>
+  <figcaption><span lang="en">C　From the bed, facing the open cabinet.</span><span lang="zh">C　站在床尾，面向开放柜。</span></figcaption>
+ </figure>
+ <figure class="cupPlan">
+  <figcaption><span lang="en">D　Plan at the centre of the hanging rail</span><span lang="zh">D　沿挂衣杆中心水平剖开</span>　·　1,640</figcaption>
+  <svg viewBox="-205 -180 1410 950" aria-hidden="true"><g class="bay-art"><rect x="18" y="0" width="642" height="568" class="hang"/><rect x="678" y="0" width="304" height="568" class="books"/><rect x="0" y="568" width="1000" height="12" class="panel"/><rect x="0" y="0" width="18" height="568" class="panel"/><rect x="660" y="0" width="18" height="568" class="panel"/><rect x="982" y="0" width="18" height="568" class="panel"/><rect x="18" y="277" width="642" height="26" class="tube"/></g><g class="m-line"><path d="M18 -90H242.0 M436.0 -90H660 M18 -116v52 M660 -116v52"/><text x="339.0" y="-66">642</text></g><g class="m-line"><path d="M678 -90H733.0 M927.0 -90H982 M678 -116v52 M982 -116v52"/><text x="830.0" y="-66">304</text></g><g class="m-line"><path d="M0 685H380.0 M620.0 685H1000 M0 659v52 M1000 659v52"/><text x="500.0" y="709">1000</text></g><g class="m-line" transform="rotate(-90)"><path d="M-580 -125H-387.0 M-193.0 -125H0 M-580 -151v52 M0 -151v52"/><text x="-290.0" y="-101">580</text></g></svg>
+  <p id="cabCaption" aria-live="polite"><span lang="en">The plan keeps the window at the top. You face down the page from the bed, so the shelves on your left appear on the right in plan. Select a bay to follow it.</span><span lang="zh">平面图沿用卧室的方向，窗户朝上。站在床尾往图下方看，左手的书格就到了图右边。点书格或挂衣区，在两张图上找同一格。</span></p>
+  <p class="asideNote"><span lang="en">From the full DXF. The sample GLB shows the cabinet base only. Dimensions in mm. For layout review.</span><span lang="zh">两图取自同一份 DXF，标注单位为毫米。试摆模型只保留柜子下段。示意尺寸不用于下料。</span></p>
+  <a lang="zh" href="https://vanilla99.github.io/zh/?project=layout#brief">咨询两种摆法和尺寸图 ↗</a>
+  <a lang="en" href="https://vanilla99.github.io/?project=layout#brief">Enquire about a dimensioned layout ↗</a>
+ </figure>
+</section>
 <section class="foot">
 <div><h3><span lang="en">What travels with the file</span><span lang="zh">模型里有什么</span></h3><p><span lang="en">Seven named groups, 131 meshes and 11 flat materials. Select Desk or Chair to move its parts together. The GLB omits bedding folds, props and lighting from the render. The room, opening and furniture positions stay fixed to the drawing.</span><span lang="zh">7 个命名组、131 个网格、11 种素色材质。选中 Desk 或 Chair 就能整组移动。模型省去了效果图里的织物褶皱、摆件和灯光，保留房间、门窗和家具定位。</span></p></div>
 <div><h3><span lang="en">What to check on site</span><span lang="zh">实地还要量什么</span></h3><p><span lang="en">This is a fictional room. Chair travel uses rectangular footprints. Check people, trim, handles, curtains and the opening window separately. The cut wall thickness is illustrative. For review only.</span><span lang="zh">房间是虚构的，行程按俯视矩形外廓计算。现场还要量人起身所需空间、门套、把手、窗帘及开窗范围。剖开墙体的厚度仅供示意。本例只供评估，不用于施工。</span></p></div>
@@ -215,6 +284,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </pre></dialog>
-<script>var m="Window-desk.glb",p={photoA:"../room-32.webp",detailA:"../detail-32.webp",planA:"plan-A.svg",clayA:"clay-A.webp",photoB:"../room-82.webp",detailB:"../detail-82.webp",planB:"plan-B.svg",clayB:"clay-B.webp"},b={side:{Desk:[1.5599999,0,-2.74,-1.5707964],Chair:[.98,0,-2.74,-1.5707964]},end:{Desk:[1.54,0,-2.76,0],Chair:[1.54,0,-2.1099999,0]}};var t=e=>document.querySelector(e),s=e=>document.querySelectorAll(e),r=(e,l)=>zh?l:e,a="photo",o="B",i=null,d=null,k={A:r("The chair beside the bed, from the original room render.","原效果图中的床沿与椅背。"),B:r("The desk under the window. The chair slides along the bed.","窗前书桌与沿床边拉出的椅子。")},h={photo:r("Blender cutaway. Select A and B to compare from the same camera.","Blender 剖视效果图。点 A 和 B，从同一机位比较两种摆法。"),plan:r("DXF outlines in mm. A broken line marks the parked chair. Yellow shows the requested 350 mm pull.","DXF 平面轮廓，单位毫米。虚线为收起，黄色为按计划拉出 350 毫米后的位置。"),clay:r("Untextured view rendered after opening the sample GLB in a fresh Blender scene.","把 GLB 重新导入 Blender，统一换成白色材质。"),orbit:r("Drag to turn. Scroll or pinch to zoom. Use the slider to move the chair.","拖动旋转，滚轮或双指缩放。滑动下面的刻度试拉椅子。")},c=t("#pull");function w(){if(!i||a!=="orbit")return;let e=i.set(o==="A"?"side":"end",+c.value);t("#pos").textContent=c.value+" mm";let l=Math.round(o==="A"?e[0]-980:2460-e[1]);t("#description").textContent=h.orbit+(zh?"":" ")+(o==="A"?r("To bed edge ","距床架投影 "):r("Toward the door ","向门口移动 "))+l+r(" mm."," 毫米。")}async function y(){if(!1)return Uint8Array.from(atob(m.slice(m.indexOf(",")+1)),l=>l.charCodeAt(0)).buffer;let e=await fetch(m);if(!e.ok)throw Error("Model unavailable");return e.arrayBuffer()}function u(){let e=o==="A";document.body.classList.toggle("isA",e),s("[data-layout]").forEach(n=>n.hidden=n.dataset.layout!==o),s("[data-set]").forEach(n=>n.setAttribute("aria-pressed",n.dataset.set===o)),s(".tabs button").forEach(n=>n.setAttribute("aria-pressed",n.dataset.view===a)),t("#paper").dataset.view=a,t("#plate").textContent=o+" / 0"+(Object.keys(h).indexOf(a)+1),t("#close").src=p["detail"+o],t("#close").alt=k[o],t("#amount").textContent=(e?"280":"350")+" / 350 mm",c.max=e?280:350,c.value=c.max;let l=a==="orbit";if(t("#still").hidden=l,t("#turn").hidden=!l,t(".compass").hidden=t("#play").hidden=!l||!i,!l){t("#still").src=p[a+o],t("#still").alt=(e?r("A. Desk along the wall. ","A。书桌靠墙。"):r("B. Desk at the window. ","B。书桌靠窗。"))+h[a],t("#description").textContent=h[a]+(e&&a==="plan"?r(" Red marks the 70 mm overlap.","红色为 70 毫米的重叠部分。"):"");return}if(i){i.resize(),w();return}t("#description").textContent=r("Opening the GLB…","正在读取模型…"),!d&&(d=Promise.all([import("./model-YZSS7OCW.js"),y()]).then(([n,g])=>n.orbit(t("#turn"),g,b)),d.then(n=>{i=n,d=null,a==="orbit"&&u()}).catch(()=>{d=null,a==="orbit"&&(a="clay",u(),t("#description").textContent=r("3D is unavailable here. This is a still from the same file. You can download the GLB below.","当前设备未能打开 3D。这里显示同一文件渲染的白模，仍可在下方下载 GLB。"))}))}c.oninput=w;t("#top").onclick=()=>i?.face(!0);t("#front").onclick=()=>i?.face(!1);s(".tabs button").forEach(e=>e.onclick=()=>{e.dataset.view!==a&&(a=e.dataset.view,u())});s("[data-set]").forEach(e=>e.onclick=()=>{e.dataset.set!==o&&(o=e.dataset.set,u())});t("#lang").onclick=()=>{let e=new URL(location.href);e.searchParams.set("lang",zh?"en":"zh"),e.searchParams.set("layout",o),e.searchParams.set("view",a),location.href=e.href};t("#larger").onclick=()=>{t("#big").src=t("#close").src,t("#big").alt=t("#close").alt,t("#zoom").showModal()};t("#credits").onclick=()=>t("#license").showModal();s(".exit").forEach(e=>e.onclick=()=>e.closest("dialog").close());s("dialog").forEach(e=>e.onclick=l=>{l.target===e&&e.close()});var f=new URL(location.href).searchParams;f.get("layout")==="A"&&(o="A");Object.keys(h).includes(f.get("view"))&&(a=f.get("view"));u();
+<script>var f="Window-desk.glb",m={photoA:"../room-32.webp",detailA:"../detail-32.webp",planA:"plan-A.svg",clayA:"clay-A.webp",photoB:"../room-82.webp",detailB:"../detail-82.webp",planB:"plan-B.svg",clayB:"clay-B.webp"},b={side:{Desk:[1.5599999,0,-2.74,-1.5707964],Chair:[.98,0,-2.74,-1.5707964]},end:{Desk:[1.54,0,-2.76,0],Chair:[1.54,0,-2.1099999,0]}};var t=e=>document.querySelector(e),s=e=>document.querySelectorAll(e),n=(e,a)=>zh?a:e,o="photo",r="B",l=null,d=null,v={A:n("The chair beside the bed, from the original room render.","原效果图中的床沿与椅背。"),B:n("The desk under the window. The chair slides along the bed.","窗前书桌与沿床边拉出的椅子。")},h={photo:n("Blender cutaway. Select A and B to compare from the same camera.","Blender 剖视效果图。点 A 和 B，从同一机位比较两种摆法。"),plan:n("DXF outlines in mm. A broken line marks the parked chair. Yellow shows the requested 350 mm pull.","DXF 平面轮廓，单位毫米。虚线为收起，黄色为按计划拉出 350 毫米后的位置。"),clay:n("Untextured view rendered after opening the sample GLB in a fresh Blender scene.","把 GLB 重新导入 Blender，统一换成白色材质。"),orbit:n("Drag to turn. Scroll or pinch to zoom. Use the slider to move the chair.","拖动旋转，滚轮或双指缩放。滑动下面的刻度试拉椅子。")},c=t("#pull");function w(){if(!l||o!=="orbit")return;let e=l.set(r==="A"?"side":"end",+c.value);t("#pos").textContent=c.value+" mm";let a=Math.round(r==="A"?e[0]-980:2460-e[1]);t("#description").textContent=h.orbit+(zh?"":" ")+(r==="A"?n("To bed edge ","距床架投影 "):n("Toward the door ","向门口移动 "))+a+n(" mm."," 毫米。")}async function x(){if(!1)return Uint8Array.from(atob(f.slice(f.indexOf(",")+1)),a=>a.charCodeAt(0)).buffer;let e=await fetch(f);if(!e.ok)throw Error("Model unavailable");return e.arrayBuffer()}function u(){let e=r==="A";document.body.classList.toggle("isA",e),s("[data-layout]").forEach(i=>i.hidden=i.dataset.layout!==r),s("[data-set]").forEach(i=>i.setAttribute("aria-pressed",i.dataset.set===r)),s(".tabs button").forEach(i=>i.setAttribute("aria-pressed",i.dataset.view===o)),t("#paper").dataset.view=o,t("#plate").textContent=r+" / 0"+(Object.keys(h).indexOf(o)+1),t("#close").src=m["detail"+r],t("#close").alt=v[r],t("#amount").textContent=(e?"280":"350")+" / 350 mm",c.max=e?280:350,c.value=c.max;let a=o==="orbit";if(t("#still").hidden=a,t("#turn").hidden=!a,t(".compass").hidden=t("#play").hidden=!a||!l,!a){t("#still").src=m[o+r],t("#still").alt=(e?n("A. Desk along the wall. ","A。书桌靠墙。"):n("B. Desk at the window. ","B。书桌靠窗。"))+h[o],t("#description").textContent=h[o]+(e&&o==="plan"?n(" Red marks the 70 mm overlap.","红色为 70 毫米的重叠部分。"):"");return}if(l){l.resize(),w();return}t("#description").textContent=n("Opening the GLB…","正在读取模型…"),!d&&(d=Promise.all([import("./model-YZSS7OCW.js"),x()]).then(([i,A])=>i.orbit(t("#turn"),A,b)),d.then(i=>{l=i,d=null,o==="orbit"&&u()}).catch(()=>{d=null,o==="orbit"&&(o="clay",u(),t("#description").textContent=n("3D is unavailable here. This is a still from the same file. You can download the GLB below.","当前设备未能打开 3D。这里显示同一文件渲染的白模，仍可在下方下载 GLB。"))}))}c.oninput=w;t("#top").onclick=()=>l?.face(!0);t("#front").onclick=()=>l?.face(!1);s(".tabs button").forEach(e=>e.onclick=()=>{e.dataset.view!==o&&(o=e.dataset.view,u())});s("[data-set]").forEach(e=>e.onclick=()=>{e.dataset.set!==r&&(r=e.dataset.set,u())});t("#lang").onclick=()=>{let e=new URL(location.href);e.searchParams.set("lang",zh?"en":"zh"),e.searchParams.set("layout",r),e.searchParams.set("view",o),location.href=e.href};t("#larger").onclick=()=>{t("#big").src=t("#close").src,t("#big").alt=t("#close").alt,t("#zoom").showModal()};t("#credits").onclick=()=>t("#license").showModal();s(".exit").forEach(e=>e.onclick=()=>e.closest("dialog").close());s("dialog").forEach(e=>e.onclick=a=>{a.target===e&&e.close()});var p=new URL(location.href).searchParams;p.get("layout")==="A"&&(r="A");Object.keys(h).includes(p.get("view"))&&(o=p.get("view"));u();var g=t("#wardrobe"),C=t("#cabCaption").textContent;function y(e){t("#cabPhoto").hidden=!e,t("#cabDrawing").toggleAttribute("hidden",e),s("[data-cab]").forEach(a=>a.setAttribute("aria-pressed",String(a.dataset.cab==="photo"===e)))}function k(e){g.dataset.focus=e,s("[data-bay]").forEach(a=>a.setAttribute("aria-pressed",String(e===a.dataset.bay))),t("#cabCaption").textContent=e==="books"?n("Books · 304 mm clear. On the left in front view, on the right in plan. The divider stays 18 mm thick in both.","书格净宽 304 毫米。正立面在左，平面图在右。中间那块隔板在两张图上都厚 18 毫米。"):e==="hang"?n("Hanging space · 642 mm clear. On the right in front view, on the left in plan. The rail centre is 1,640 mm above the floor.","挂衣区净宽 642 毫米。正立面在右，平面图在左。水平剖切线穿过离地 1,640 毫米的挂衣杆中心。"):C}s("[data-cab]").forEach(e=>e.onclick=()=>{let a=e.dataset.cab==="photo";y(a),a&&k("")});s("[data-bay]").forEach(e=>e.onclick=()=>{y(!1),k(g.dataset.focus===e.dataset.bay?"":e.dataset.bay)});
 </script>
 </body></html>
