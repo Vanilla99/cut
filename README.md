@@ -10,6 +10,8 @@
 
 旅行片用了公开授权的实拍视频和照片，并按竖屏的构图做了剪裁、缩放、选段和图文编排。保留原作者署名和许可，完整清单见[旅行片制作说明](https://vanilla99.github.io/cut/#kenya)。片中提问用于演示选题和收尾，不承接出游预订。
 
+[Seven centimetres · drawing to GLB](https://vanilla99.github.io/cut/bed/measure/?lang=en) · [对照图纸转动卧室](https://vanilla99.github.io/cut/bed/measure/?lang=zh)。按平面图试拉椅子，对照白模、效果图与七项尺寸。公开样例是靠窗方案的简化 GLB，不含原始工程。
+
 [书桌转个向，椅子能拉开吗？](https://vanilla99.github.io/cut/bed/) 同时试两种摆法，拖动椅子，看椅背从什么位置开始撞到床。电脑和手机都能放大单图。只在本地计算。
 
 家居片的卧室、平开柜门及织物从零建模。图解里用同一组尺寸推演柜门开合，更换五金、床架或外伸物后，应以实际测量为准。

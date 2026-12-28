@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Seven centimetres · A small bedroom in Blender — Vanilla99</title>
+<meta name="description" content="Turn the same 1040 mm desk 90 degrees. Compare the DXF, clay view and interactive cutaway. Download a GLB and check the window opening yourself.">
+<link rel="canonical" href="https://vanilla99.github.io/cut/bed/measure/">
+<meta property="og:title" content="Seven centimetres · A bedroom in plan and in 3D">
+<meta property="og:image" content="https://vanilla99.github.io/cut/bed/room-82.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23203f39' d='M0 0h40v40H0z'/%3E%3Cpath d='M7 28V9h25v19M24 31V17h-8v14' fill='none' stroke='%23f8d08e' stroke-width='3'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#173d36;--line:#c1c8bd;--soft:#597168;--ground:#f9f7f1;--orange:#ad4927;--mono:'SF Mono',ui-monospace,Consolas,monospace;background:var(--ground);color:var(--ink);font:16px/1.54 -apple-system,BlinkMacSystemFont,Arial,'PingFang SC',sans-serif;scroll-behavior:smooth}
+:root:lang(zh) [lang=en],:root:lang(en) [lang=zh],[hidden]{display:none!important}
+body,figure,h1,h2,h3,p{margin:0}
+body{width:min(92%,1120px);margin:auto}
+a,button{color:inherit;touch-action:manipulation}
+a{text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;cursor:pointer;border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #cd6a35;outline-offset:2px}
+header,nav,.signature,.lead,.ruler>div:first-child,.download,footer,.invite{display:flex;align-items:center;justify-content:space-between}
+header{padding:19px 0;border-bottom:1px solid var(--ink)}
+nav{gap:24px;font-size:.93em}
+nav button{padding:6px 0}
+.signature{font-size:18px;font-weight:680;gap:11px;text-decoration:none}
+.lead{padding:clamp(25px,3.5vw,51px) 0 clamp(19px,2.8vw,38px);align-items:end;gap:26px}
+.overline,.receipt caption,#plate{font:600 13px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--orange)}
+h1,h2,.amount{font:400 2rem/1.13 'Baskerville','Iowan Old Style',Georgia,'Songti SC','Noto Serif CJK SC',serif;letter-spacing:-.023em;text-wrap:balance}
+h1{margin-top:6px;font-size:clamp(2.9rem,6.2vw,5.55rem)}
+h1:lang(zh){font-weight:650;font-size:clamp(2.8rem,6.4vw,5.15rem)}
+.question{font-size:1.12rem;max-width:355px;padding-bottom:5px;line-height:1.58}
+.story,#numbers,.foot{display:grid;gap:clamp(26px,5vw,72px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.figure,.text{min-width:0}
+.tabs,.choice{display:grid;grid-template-columns:repeat(4,1fr);height:52px;border-block:1px solid var(--ink)}
+.tabs button{font-weight:570;line-height:1.1;margin-bottom:-1px;font-size:15px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:var(--orange);color:var(--orange)}
+.choice{grid-template-columns:repeat(2,1fr)}
+.choice button{display:flex;align-items:center;justify-content:center;gap:13px;font-size:15px}
+.choice b{font:700 14px/23px var(--mono);display:inline-block;width:24px;border:1px solid;border-radius:50%}
+.choice button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.tabs button:hover,.choice button[aria-pressed=false]:hover{background:#e9eadf}
+.paper{position:relative;isolation:isolate;overflow:hidden;background:#ece9df;aspect-ratio:.969}
+.paper[data-view=photo]{background:#e3e1d9}
+.paper[data-view=plan],.paper[data-view=clay],.paper[data-view=orbit]{background-color:#f0ede3;background-image:radial-gradient(#c7cbbe 0.7px,transparent .9px);background-size:19px 19px}
+#turn,#still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.paper[data-view=photo] #still{object-fit:cover}
+.paper[data-view=plan] #still{padding:20px}
+.paper[data-view=clay] #still{filter:drop-shadow(0 10px 10px #2f312728)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#plate{position:absolute;left:16px;top:14px;color:var(--ink);font-size:12px;pointer-events:none}
+.compass{position:absolute;bottom:10px;right:12px;display:flex;gap:2px}
+.compass button,.detail button,.exit{padding:8px 14px;background:var(--ground);font-size:14px;min-height:40px}
+.imageInfo,.asideNote,footer{color:var(--soft);font-size:.887rem;line-height:1.56}
+.imageInfo{padding-top:11px;min-height:3.9em}
+#play{display:flex;align-items:center;gap:14px;min-height:49px;padding:0 13px;background:#ebe8de;font-size:14px}
+#play input{accent-color:var(--ink);flex:1;min-width:35px;height:36px}
+#play output{font-family:var(--mono);min-width:6.4ch;text-align:right}
+.answer{padding:26px 0 16px}
+.answer h2,.brief h2{font-size:clamp(1.7rem,3vw,2.6rem);margin-bottom:10px}
+h2:lang(zh){font-weight:650}
+p:lang(zh){line-height:1.78}
+.ruler>div:first-child{font-size:.92rem}
+.ruler strong{font:600 15px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.track{height:9px;margin-top:10px;background:repeating-linear-gradient(-45deg,#f5e4d6 0 4px,#af4928 4px 6px)}
+.track div{height:100%;width:100%;background:var(--ink)}
+body.isA .track div{width:80%;background:var(--orange)}
+.detail{position:relative;margin:23px 0 10px;overflow:hidden}
+.detail img{display:block;width:100%;height:clamp(165px,17vw,225px);object-fit:cover;object-position:50% 49%}
+.detail button{position:absolute;bottom:10px;right:10px}
+.detail svg{vertical-align:-2px}
+#numbers{padding:40px 0;margin-top:36px;border-block:1px solid var(--ink);grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.brief h2{margin:13px 0 15px}
+.brief .asideNote{margin-top:13px}
+table{width:100%;border-collapse:collapse;font:14px/1.55 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.receipt caption{text-align:left;margin-bottom:8px}
+th,td{padding:8px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:500}
+th:first-child{text-align:left;font-family:-apple-system,Arial,'PingFang SC',sans-serif;white-space:normal;padding-right:5px}
+thead th{color:var(--soft);border-color:var(--ink)}
+td:last-child{font-weight:700}
+.download{gap:9px;flex-wrap:wrap;margin-top:21px}
+.download a{display:inline-block;padding:11px 16px;background:var(--ink);color:var(--ground);font-size:14px;text-decoration:none}
+.download small{color:var(--soft);font-size:13px}
+.foot{padding:34px 0;grid-template-columns:1fr 1fr}
+h3{font-size:1.12rem;margin-bottom:8px}
+.foot p,.invite p{font-size:.96rem}
+.invite{gap:14px;padding:36px;background:#e7e9df}
+.invite p{max-width:570px;margin-top:9px}
+.invite>div:last-child{display:flex;flex-direction:column;gap:14px;font-size:15px;flex-shrink:0}
+footer{padding:21px 0 32px;gap:18px}
+footer button{font-size:13px;flex-shrink:0;text-decoration:underline}
+dialog{width:min(92vw,665px);background:var(--ground);color:inherit;max-height:94dvh;padding:0;overflow:auto;border:none}
+dialog::backdrop{background:rgba(15,29,25,.8)}
+dialog img{display:block;width:100%;max-height:89dvh;object-fit:contain}
+dialog .exit{position:absolute;top:10px;right:10px}
+pre{padding:39px 22px 20px;white-space:pre-wrap;font:13px/1.5 var(--mono)}
+@media(max-width:880px){
+.lead{align-items:start;flex-direction:column;gap:10px}.question{max-width:600px}
+.paper{aspect-ratio:.86}.answer{padding-top:18px}.detail{margin-top:15px}
+#numbers{grid-template-columns:1fr 1fr}table{font-size:13px}
+}
+@media(max-width:720px){
+body{width:min(92%,540px)}
+header{padding:11px 0}.signature{gap:5px;font-size:16px}.signature svg{width:25px}nav{font-size:.85rem;gap:13px}
+.lead{padding:20px 0 14px;gap:8px}h1,h1:lang(zh){font-size:clamp(2.15rem,9.7vw,3.35rem)}
+.question{font-size:1rem;line-height:1.4;padding:0}.overline{font-size:12px}
+.story,#numbers,.foot{display:flex;flex-direction:column;gap:14px}
+.paper{aspect-ratio:.97}.tabs,.choice{height:47px}.tabs button{font-size:14px}
+#plate{top:8px;left:8px;font-size:10px}.imageInfo{font-size:.835rem;min-height:0;padding-top:8px}
+.answer{padding-top:19px}.answer h2{margin-bottom:6px}
+.detail img{height:clamp(165px,54vw,260px)}
+#numbers{padding:27px 0;margin-top:25px;gap:24px}.foot{padding:24px 0;gap:20px}.invite,footer{align-items:start;flex-direction:column}
+.invite{padding:21px}.invite h2{font-size:1.6rem}.invite>div:last-child{gap:10px}footer{gap:9px}
+.compass{bottom:6px;right:6px}.compass button{min-height:35px;font-size:13px;padding:6px 10px}
+}
+@media(max-width:370px){table{font-size:11.5px}.tabs button{font-size:13px}.choice button{font-size:14px;gap:8px}.imageInfo{line-height:1.42}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@media print{header,.tabs,.compass,#play,button,.invite,footer,.download{display:none!important}body{width:99%}#numbers,.foot{break-inside:avoid}.figure{max-width:72%}}
+</style>
+<script>
+const zh=(new URL(location.href).searchParams.get('lang')||navigator.language).toLowerCase().startsWith('zh')
+const language=zh?'zh-Hans':'en'
+document.documentElement.lang=language
+if(zh)document.title='还差七厘米 · 从卧室平面图到三维复量 · Vanilla99'
+</script>
+</head>
+<body>
+<header><a class="signature" href="https://vanilla99.github.io/">
+<svg viewBox="0 0 40 36" width="34" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m2 30 9-24h5l7 16 7-16h5l-9 24h-6l-7-16-5 16z"/></svg>
+Vanilla99</a>
+<nav><a href="#numbers"><span lang="en">Check the file</span><span lang="zh">看复量</span> ↓</a><button id="lang" type="button"><span lang="en">中文</span><span lang="zh">English</span></button></nav>
+</header>
+<main>
+<div class="lead">
+<div><p class="overline"><span lang="en">Room study</span><span lang="zh">卧室试摆</span>　/　6.82 m²</p>
+<h1><span lang="en">Seven centimetres.</span><span lang="zh">还差七厘米。</span></h1></div>
+<p class="question"><span lang="en">A chair needs to slide back 35 cm. Can it clear the bed without replacing the desk?</span><span lang="zh">椅子想拉开 35 厘米。不换桌子，有没有办法避开床架？</span></p>
+</div>
+<section class="story">
+<div class="figure">
+<div class="tabs" role="group" aria-label="Views">
+<button data-view="photo" aria-pressed="true"><span lang="en">Room</span><span lang="zh">效果图</span></button><button data-view="plan" aria-pressed="false"><span lang="en">Plan</span><span lang="zh">平面</span></button><button data-view="clay" aria-pressed="false"><span lang="en">Clay</span><span lang="zh">白模</span></button><button data-view="orbit" aria-pressed="false"><span lang="en">Orbit 3D</span><span lang="zh">转动 3D</span></button>
+</div>
+<div class="paper" id="paper" data-view="photo">
+<img alt="" id="still" width="1248" height="1404" src="../room-82.webp">
+<figure id="turn" hidden aria-label="3D cutaway"></figure>
+<div class="compass" hidden><button id="front"><span lang="en">Reset</span><span lang="zh">复位</span></button><button id="top"><span lang="en">Top</span><span lang="zh">俯视</span></button></div>
+<span id="plate" aria-hidden="true">B / 01</span>
+</div>
+<div id="play" hidden>
+<label for="pull"><span lang="en">Pull back</span><span lang="zh">试拉</span></label><input type="range" min="0" max="350" value="350" step="1" id="pull"><output for="pull" id="pos">350 mm</output>
+</div>
+<div class="imageInfo" id="description" aria-live="polite"></div>
+</div>
+<div class="text">
+<div class="choice" role="group" aria-label="Layout">
+<button data-set="A" aria-pressed="false"><b>A</b><span lang="en">Side wall</span><span lang="zh">桌靠墙</span></button>
+<button data-set="B" aria-pressed="true"><b>B</b><span lang="en">Window</span><span lang="zh">桌靠窗</span></button>
+</div>
+<div class="answer" aria-live="polite">
+<div data-layout="B"><h2><span lang="en">Turn the desk 90°.</span><span lang="zh">把桌子转九十度。</span></h2>
+<p><span lang="en">Now the chair slides toward the door. It can move the full 350 mm in plan. The 40 mm gap beside the desk says nothing about how much room you have to stand up.</span><span lang="zh">椅子改为朝房门拉出，俯视图里能拉满 350 毫米。床架离桌边还有 40 毫米。人能否方便起身，还得试坐。</span></p></div>
+<div data-layout="A" hidden><h2><span lang="en">The last 70 mm.</span><span lang="zh">差的七厘米在哪？</span></h2>
+<p><span lang="en">The aisle measures 580 mm. The chair already takes up 300 mm. Slide it out 280 mm and its footprint meets the bed. The last 70 mm of the requested pull would overlap in plan.</span><span lang="zh">桌前沿离床边 580 毫米，收好的椅子已经占了 300 毫米。拉到 280 毫米时，俯视轮廓刚好贴边。按原计划再拉 70 毫米，就会重叠。</span></p></div>
+</div>
+<div class="ruler"><div><span><span lang="en">Chair travel</span><span lang="zh">椅子行程</span></span><strong id="amount">350 / 350 mm</strong></div><div class="track"><div></div></div></div>
+<figure class="detail"><img id="close" alt="" width="1248" height="1404" src="../detail-82.webp"><button id="larger"><span lang="en">Detail</span><span lang="zh">局部放大</span> <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14 14 2M5 2h9v9"/></svg></button></figure>
+<p class="asideNote"><span lang="en">Same bed, desk and chair in both views. The front cabinet is cut down so you can see the floor.</span><span lang="zh">两种摆法用了同一张床、同一套桌椅。为了看清地面，前方高柜仅显示下段。</span></p>
+</div>
+</section>
+<section id="numbers">
+<div class="brief"><p class="overline">DXF　→　Blender　→　GLB</p>
+<h2><span lang="en">Measure it again.</span><span lang="zh">换个软件，再量一次。</span></h2>
+<p><span lang="en">Try the window. Measure between the two inner jambs in the GLB, from x = 0.280 to 1.800 m. The span should be 1,520 mm. This dimension is separate from the chair calculation.</span><span lang="zh">先量没参与桌椅计算的窗洞。在 GLB 里从左窗垛内缘 x = 0.280 米量到右侧内缘 1.800 米，应得到 1,520 毫米。</span></p>
+<p class="asideNote"><span lang="en">Plan outlines came from the DXF layers. Three.js read the exported vertices in metres. A second import in Blender placed the desktop 740 mm above the floor.</span><span lang="zh">平面轮廓取自 DXF 图层。Three.js 按米读回模型顶点，换算成毫米。另将同一文件导回 Blender，桌面上沿离地 740 毫米。</span></p></div>
+<div class="receipt"><table>
+<caption><span lang="en">Window layout · millimetres</span><span lang="zh">靠窗方案 · 毫米</span></caption>
+<thead><tr><th><span lang="en">Span</span><span lang="zh">测量位置</span></th><th>DXF</th><th>GLB</th></tr></thead>
+<tbody><tr><th scope="row"><span lang="en">Room inside</span><span lang="zh">房间净空</span></th><td>2080 × 3280</td><td>2080 × 3280</td></tr>
+<tr><th scope="row"><span lang="en">Window</span><span lang="zh">窗洞宽</span></th><td>1520</td><td>1520</td></tr>
+<tr><th scope="row"><span lang="en">Entrance</span><span lang="zh">入口宽</span></th><td>800</td><td>800</td></tr>
+<tr><th scope="row"><span lang="en">Desk</span><span lang="zh">桌面</span></th><td>1040 × 500</td><td>1040 × 500</td></tr>
+<tr><th scope="row"><span lang="en">Bed to desk</span><span lang="zh">床架至桌边</span></th><td>40</td><td>40</td></tr>
+<tr><th scope="row"><span lang="en">Chair pull</span><span lang="zh">椅子行程</span></th><td>350</td><td>350</td></tr>
+<tr><th scope="row"><span lang="en">Foot of bed</span><span lang="zh">床尾至柜前</span></th><td>620</td><td>620</td></tr></tbody></table>
+<div class="download"><a id="save" href="Window-desk.glb" download="Window-desk.glb">↓　<span lang="en">Sample model</span><span lang="zh">下载试摆模型</span>　·　653 KiB</a><small><span lang="en">B · metres · Y up</span><span lang="zh">B 方案 · 米 · Y 轴朝上</span></small></div>
+</div>
+</section>
+<section class="foot">
+<div><h3><span lang="en">What travels with the file</span><span lang="zh">模型里有什么</span></h3><p><span lang="en">Seven named groups, 131 meshes and 11 flat materials. Select Desk or Chair to move its parts together. The GLB omits bedding folds, props and lighting from the render. The room, opening and furniture positions stay fixed to the drawing.</span><span lang="zh">7 个命名组、131 个网格、11 种素色材质。选中 Desk 或 Chair 就能整组移动。模型省去了效果图里的织物褶皱、摆件和灯光，保留房间、门窗和家具定位。</span></p></div>
+<div><h3><span lang="en">What to check on site</span><span lang="zh">实地还要量什么</span></h3><p><span lang="en">This is a fictional room. Chair travel uses rectangular footprints. Check people, trim, handles, curtains and the opening window separately. The cut wall thickness is illustrative. For review only.</span><span lang="zh">房间是虚构的，行程按俯视矩形外廓计算。现场还要量人起身所需空间、门套、把手、窗帘及开窗范围。剖开墙体的厚度仅供示意。本例只供评估，不用于施工。</span></p></div>
+</section>
+<div class="invite"><div><h2><span lang="en">Another tight corner?</span><span lang="zh">还有哪两件家具打架？</span></h2><p><span lang="en">A room width, two furniture sizes and the motion you need are enough for a first discussion. GitHub comments are public. Leave out addresses and floor plans.</span><span lang="zh">先说净宽、两件家具外沿尺寸和想做的动作。GitHub 留言公开，别发地址、姓名或原始户型图。</span></p></div><div><a href="https://github.com/Vanilla99/cut/issues/new?title=Room+layout+question" rel="noreferrer"><span lang="en">Ask on GitHub</span><span lang="zh">在 GitHub 公开提问</span> ↗</a><a href="https://vanilla99.github.io/cut/bed/"><span lang="en">Try your own sizes (中文)</span><span lang="zh">换自己的尺寸试摆</span> ↗</a></div></div>
+</main>
+<footer><span><span lang="en">Original design, drawings, geometry and renders by Vanilla99 with AI assistance.</span><span lang="zh">原创房间设计、制图、建模和渲染，由 Vanilla99 借助 AI 完成。</span></span><button id="credits">Three.js © MIT</button></footer>
+<dialog id="zoom"><button class="exit"><span lang="en">Close</span><span lang="zh">关闭</span> ×</button><img id="big" alt=""></dialog>
+<dialog id="license"><button class="exit"><span lang="en">Close</span><span lang="zh">关闭</span> ×</button><pre>The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></dialog>
+<script>var m="Window-desk.glb",p={photoA:"../room-32.webp",detailA:"../detail-32.webp",planA:"plan-A.svg",clayA:"clay-A.webp",photoB:"../room-82.webp",detailB:"../detail-82.webp",planB:"plan-B.svg",clayB:"clay-B.webp"},b={side:{Desk:[1.5599999,0,-2.74,-1.5707964],Chair:[.98,0,-2.74,-1.5707964]},end:{Desk:[1.54,0,-2.76,0],Chair:[1.54,0,-2.1099999,0]}};var t=e=>document.querySelector(e),s=e=>document.querySelectorAll(e),r=(e,l)=>zh?l:e,a="photo",o="B",i=null,d=null,k={A:r("The chair beside the bed, from the original room render.","原效果图中的床沿与椅背。"),B:r("The desk under the window. The chair slides along the bed.","窗前书桌与沿床边拉出的椅子。")},h={photo:r("Blender cutaway. Select A and B to compare from the same camera.","Blender 剖视效果图。点 A 和 B，从同一机位比较两种摆法。"),plan:r("DXF outlines in mm. A broken line marks the parked chair. Yellow shows the requested 350 mm pull.","DXF 平面轮廓，单位毫米。虚线为收起，黄色为按计划拉出 350 毫米后的位置。"),clay:r("Untextured view rendered after opening the sample GLB in a fresh Blender scene.","把 GLB 重新导入 Blender，统一换成白色材质。"),orbit:r("Drag to turn. Scroll or pinch to zoom. Use the slider to move the chair.","拖动旋转，滚轮或双指缩放。滑动下面的刻度试拉椅子。")},c=t("#pull");function w(){if(!i||a!=="orbit")return;let e=i.set(o==="A"?"side":"end",+c.value);t("#pos").textContent=c.value+" mm";let l=Math.round(o==="A"?e[0]-980:2460-e[1]);t("#description").textContent=h.orbit+(zh?"":" ")+(o==="A"?r("To bed edge ","距床架投影 "):r("Toward the door ","向门口移动 "))+l+r(" mm."," 毫米。")}async function y(){if(!1)return Uint8Array.from(atob(m.slice(m.indexOf(",")+1)),l=>l.charCodeAt(0)).buffer;let e=await fetch(m);if(!e.ok)throw Error("Model unavailable");return e.arrayBuffer()}function u(){let e=o==="A";document.body.classList.toggle("isA",e),s("[data-layout]").forEach(n=>n.hidden=n.dataset.layout!==o),s("[data-set]").forEach(n=>n.setAttribute("aria-pressed",n.dataset.set===o)),s(".tabs button").forEach(n=>n.setAttribute("aria-pressed",n.dataset.view===a)),t("#paper").dataset.view=a,t("#plate").textContent=o+" / 0"+(Object.keys(h).indexOf(a)+1),t("#close").src=p["detail"+o],t("#close").alt=k[o],t("#amount").textContent=(e?"280":"350")+" / 350 mm",c.max=e?280:350,c.value=c.max;let l=a==="orbit";if(t("#still").hidden=l,t("#turn").hidden=!l,t(".compass").hidden=t("#play").hidden=!l||!i,!l){t("#still").src=p[a+o],t("#still").alt=(e?r("A. Desk along the wall. ","A。书桌靠墙。"):r("B. Desk at the window. ","B。书桌靠窗。"))+h[a],t("#description").textContent=h[a]+(e&&a==="plan"?r(" Red marks the 70 mm overlap.","红色为 70 毫米的重叠部分。"):"");return}if(i){i.resize(),w();return}t("#description").textContent=r("Opening the GLB…","正在读取模型…"),!d&&(d=Promise.all([import("./model-YZSS7OCW.js"),y()]).then(([n,g])=>n.orbit(t("#turn"),g,b)),d.then(n=>{i=n,d=null,a==="orbit"&&u()}).catch(()=>{d=null,a==="orbit"&&(a="clay",u(),t("#description").textContent=r("3D is unavailable here. This is a still from the same file. You can download the GLB below.","当前设备未能打开 3D。这里显示同一文件渲染的白模，仍可在下方下载 GLB。"))}))}c.oninput=w;t("#top").onclick=()=>i?.face(!0);t("#front").onclick=()=>i?.face(!1);s(".tabs button").forEach(e=>e.onclick=()=>{e.dataset.view!==a&&(a=e.dataset.view,u())});s("[data-set]").forEach(e=>e.onclick=()=>{e.dataset.set!==o&&(o=e.dataset.set,u())});t("#lang").onclick=()=>{let e=new URL(location.href);e.searchParams.set("lang",zh?"en":"zh"),e.searchParams.set("layout",o),e.searchParams.set("view",a),location.href=e.href};t("#larger").onclick=()=>{t("#big").src=t("#close").src,t("#big").alt=t("#close").alt,t("#zoom").showModal()};t("#credits").onclick=()=>t("#license").showModal();s(".exit").forEach(e=>e.onclick=()=>e.closest("dialog").close());s("dialog").forEach(e=>e.onclick=l=>{l.target===e&&e.close()});var f=new URL(location.href).searchParams;f.get("layout")==="A"&&(o="A");Object.keys(h).includes(f.get("view"))&&(a=f.get("view"));u();
+</script>
+</body></html>
