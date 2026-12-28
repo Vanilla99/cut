@@ -154,6 +154,17 @@ header{padding:11px 0}.signature{gap:5px;font-size:16px}.signature svg{width:25p
 @media(max-width:720px){#wardrobe{grid-template-areas:"title" "cab" "plan";grid-template-columns:100%;gap:20px}.cupSheet{height:clamp(454px,137vw,568px)}.cupPlan svg{max-width:370px}#wardrobe h2{font-size:1.7rem}.cupSheet img{object-fit:contain;background:#d9d1c5}}
 @media print{#wardrobe{break-inside:avoid}.cupSheet{height:460px}.bays button{display:flex}.cupPlan a{display:none!important}}
 
+/* One desk-to-bed measurement, independent of the model. */
+.trial{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.trial a{font-weight:650;color:var(--orange);display:inline-flex;align-items:center;min-height:44px}
+.trial small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.trial label{display:flex;align-items:center;gap:8px;font-weight:600}
+#trialGap{width:6ch;min-width:86px;min-height:44px;padding:6px 8px;font:600 18px var(--mono);background:white;border:1px solid var(--soft);color:var(--ink);border-radius:4px}
+.trial output{font-size:18px;font-weight:650}
+@media(min-width:721px){.trial:lang(en){display:grid;grid-template-columns:auto 1.15fr 1fr}}
+@media(max-width:720px){.trial{display:block;padding:10px 0 15px}.trial output{display:block;margin-top:9px}.trial a{line-height:1.35}.trial small{font-size:13.5px}}
+@media(max-width:370px){.signature{font-size:14px}.signature svg{width:19px}nav{gap:9px;font-size:13px;white-space:nowrap}}
+@media print{.trial{display:none}}
 </style>
 <script>
 const zh=(new URL(location.href).searchParams.get('lang')||navigator.language).toLowerCase().startsWith('zh')
@@ -174,6 +185,38 @@ Vanilla99</a>
 <h1><span lang="en">Seven centimetres.</span><span lang="zh">还差七厘米。</span></h1></div>
 <p class="question"><span lang="en">A chair needs to slide back 35 cm. Can it clear the bed without replacing the desk?</span><span lang="zh">椅子想拉开 35 厘米。不换桌子，有没有办法避开床架？</span></p>
 </div>
+<div lang="zh" class="trial">
+  <a href="https://124.221.156.134/chair/" rel="noreferrer">换成你家的距离，试拉椅子 ↗</a>
+  <small>量桌前沿到床架的空隙，改第一格的 58 厘米。可保存测量卡，问价找 B 站 UID 435155419。</small>
+</div>
+<div lang="en" class="trial">
+  <label>Desk to bed <input id="trialGap" type="number" inputmode="decimal" min="0" max="999.9" step="0.1" value="58" required autocomplete="off" aria-describedby="trialNote"> cm</label>
+  <div><output id="trialResult" for="trialGap">7 cm short of a full pull.</output>
+  <small id="trialNote">Side wall only. The chair sticks out 30 cm before the 35 cm pull. The drawing stays unchanged.</small></div>
+  <div><a id="trialAsk" href="https://vanilla99.github.io/?project=layout#brief">Ask for two layouts ↗</a>
+  <small>Include room width and what can’t move. GitHub posts are public and require sign-in.</small></div>
+</div>
+<script>
+if(zh) document.querySelector('.signature').href='https://vanilla99.github.io/zh/'
+else {
+  const gap=document.getElementById('trialGap')
+  const result=document.getElementById('trialResult')
+  function showClearance(){
+    if(!gap.validity.valid){
+      result.textContent='Enter 0 to 999.9 cm, with up to one decimal place.'
+      return
+    }
+    const space=Math.round(gap.valueAsNumber*10)-300
+    result.textContent=space<0 ? 'Even tucked in, the chair overlaps the bed by '+(-space/10)+' cm.'
+      : space===0 ? '0 cm to pull back. The chair touches the bed.'
+      : space<350 ? (350-space)/10+' cm short of a full pull.'
+      : space===350 ? 'The chair just touches the bed after the pull.'
+      : (space-350)/10+' cm left after the pull.'
+  }
+  gap.addEventListener('input',showClearance)
+  showClearance()
+}
+</script>
 <section class="story">
 <div class="figure">
 <div class="tabs" role="group" aria-label="Views">
@@ -202,7 +245,6 @@ Vanilla99</a>
 <p><span lang="en">The aisle measures 580 mm. The chair already takes up 300 mm. Slide it out 280 mm and its footprint meets the bed. The last 70 mm of the requested pull would overlap in plan.</span><span lang="zh">桌前沿离床边 580 毫米，收好的椅子已经占了 300 毫米。拉到 280 毫米时，俯视轮廓刚好贴边。按原计划再拉 70 毫米，就会重叠。</span></p></div>
 </div>
 <div class="ruler"><div><span><span lang="en">Chair travel</span><span lang="zh">椅子行程</span></span><strong id="amount">350 / 350 mm</strong></div><div class="track"><div></div></div></div>
-<p lang="zh" class="asideNote"><a href="https://124.221.156.134/chair/" rel="noreferrer">用自家的三个尺寸试拉椅子，保存测量卡 ↗</a></p>
 <figure class="detail"><img id="close" alt="" width="1248" height="1404" src="../detail-82.webp"><button id="larger"><span lang="en">Detail</span><span lang="zh">局部放大</span> <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14 14 2M5 2h9v9"/></svg></button></figure>
 <p class="asideNote"><span lang="en">Same bed, desk and chair in both views. The front cabinet is cut down so you can see the floor.</span><span lang="zh">两种摆法用了同一张床、同一套桌椅。为了看清地面，前方高柜仅显示下段。</span></p>
 </div>
