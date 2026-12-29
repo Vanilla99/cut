@@ -6,6 +6,8 @@
 
 点击各片时间点查看片段。作品下方附资料来源、授权和 AI 辅助环节。
 
+[1:1 LED test pattern · 1440 × 810 in a 1920 × 1080 signal](https://vanilla99.github.io/cut/screen/#wall-en) — The PNG matches the full signal. The wall pattern stays at its native size with black around it. Set X and Y to the top-left corner of the area your processor reads. [中文示例](https://vanilla99.github.io/cut/screen/#wall-zh)
+
 [抽屉明明更窄，怎么还卡住了？](https://vanilla99.github.io/cut/drawer/) 拖动左边距，看看门边是挡住 2 厘米还是空出 2 厘米。[Watch the horizontal cut in English](https://vanilla99.github.io/cut/drawer/?lang=en)
 
 旅行片用了公开授权的实拍视频和照片，并按竖屏的构图做了剪裁、缩放、选段和图文编排。保留原作者署名和许可，完整清单见[旅行片制作说明](https://vanilla99.github.io/cut/#kenya)。片中提问用于演示选题和收尾，不承接出游预订。
